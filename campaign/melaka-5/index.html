@@ -573,7 +573,7 @@ body, button, input { font-variant-ligatures: none; font-feature-settings: "liga
     <div class="m-scr" id="m-battles" hidden>
       <div class="m-sky"><img class="m-strip" alt="" data-art="stripBg"><img class="m-strip m-ship" alt="" data-art="stripShip"><img class="m-strip m-wake" alt="" data-art="stripWake"><img class="m-strip m-wake m-wake2" alt="" data-art="stripWake2"><button class="px m-ico m-back" data-m="go" data-v="home" aria-label="Back"><svg width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M8 1 L3 6 L8 11" stroke="currentColor" stroke-width="2" fill="none"></path></svg></button><h2>Battles</h2></div>
       <div class="m-body">
-        <button class="px m-bat cv-tg off" data-m="locked"><img alt="" data-art="thumb_naungyo"><b>The Battle of Naungyo <small>Soon</small></b><span>Toungoo, 1538. Burn the rafts behind you and break the Mon line.</span></button>
+        <a class="px m-bat cv-tg" data-site="naungyo/"><img alt="" data-art="thumb_naungyo"><b>The Battle of Naungyo <small>New</small></b><span>Toungoo, 1538. The rafts are gone behind you: break the Mon line.</span></a>
         <a class="px m-bat cv-dv" data-site="daiviet/"><img alt="" data-art="thumb_lamson"><b>The Lam Son Stand</b><span>Dai Viet, 1427. Hold the hills against ten Ming waves.</span></a>
         <p class="m-note c">Full campaigns for these civs arrive in later updates.</p>
       </div>
@@ -7391,7 +7391,7 @@ function showMenu(name) {
   if (name === 'ency') renderEncy();
   if (name) $('menu').scrollTop = 0;
 }
-const BUILD = '0.9.59 \u00b7 15 Nov 2026';
+const BUILD = '0.9.60 \u00b7 28 Nov 2026';
 /* deleting the saved game takes two taps: the first turns the button red and asks */
 let delT = 0;
 // two-tap Delete on the home screen
