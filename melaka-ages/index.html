@@ -524,7 +524,7 @@ body, button, input { font-variant-ligatures: none; font-feature-settings: "liga
           <button class="px m-tile" data-m="go" data-v="ency"><b>Encyclopedia</b><small>History</small></button>
         </div>
         <button class="px m-learn" data-m="go" data-v="load"><b>Load game</b><small id="m-load-sub">3 slots</small></button>
-        <button class="px m-learn" data-m="learn"><b>Learn to play</b><small>How to</small></button>
+        <a class="px m-learn" data-site="learn/"><b>Learn to play</b><small>5 lessons</small></a>
         <div class="m-foot">
           <button class="px m-ico" data-m="go" data-v="settings" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 13 13" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M5 3h3v1h1v1h1v3h-1v1h-1v1h-3v-1h-1v-1h-1v-3h1v-1h1zM5 5v3h3v-3z"></path><path d="M6 0h1v2h-1zM6 11h1v2h-1zM0 6h2v1h-2zM11 6h2v1h-2z"></path></svg></button>
           <button class="px m-ico m-exit" data-m="exit" aria-label="Exit"><svg width="26" height="26" viewBox="0 0 13 13" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 1h6v2h-2v7h2v2h-6z"></path><path d="M7 6h3v-2h1v1h1v1h1v1h-1v1h-1v1h-1v-2h-3z"></path></svg></button>
@@ -7403,7 +7403,7 @@ function showMenu(name) {
   if (name === 'ency') renderEncy();
   if (name) $('menu').scrollTop = 0;
 }
-const BUILD = '0.9.60 \u00b7 28 Nov 2026';
+const BUILD = '0.9.61 \u00b7 28 Nov 2026';
 /* deleting the saved game takes two taps: the first turns the button red and asks */
 let delT = 0;
 // two-tap Delete on the home screen

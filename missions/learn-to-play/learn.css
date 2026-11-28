@@ -1,0 +1,18 @@
+/* ---------- Learn to play ---------- */
+#strip { display: none !important; }
+#coach { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; background: rgba(11, 22, 18, .92); border: 2px solid var(--edge-dark); color: #f4e6c4; font-size: 15px; line-height: 19px; pointer-events: auto !important; }
+#coach img { width: 44px; height: 44px; image-rendering: pixelated; border: 2px solid #f2c94c; flex: none; background: #2a1a08; }
+#coach .c-in { flex: 1; min-width: 0; }
+#coach .c-who { color: #f2c94c; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+#coach .c-row { display: flex; gap: 6px; align-items: center; margin-top: 4px; font-size: 12px; color: #b8a888; }
+#coach .c-row button { font: inherit; font-size: 12px; color: #f4e6c4; background: #2f2418; border: 1px solid #6b5432; padding: 2px 8px; cursor: pointer; }
+#coach .c-row .c-dots { flex: 1; letter-spacing: 2px; color: #f2c94c; }
+#coach.ok .c-say { color: #8fe08a; }
+.tut-hi { outline: 3px solid #f2c94c !important; outline-offset: -1px; animation: tutp .9s ease-in-out infinite; position: relative; z-index: 3; }
+@keyframes tutp { 50% { outline-color: rgba(242, 201, 76, .15); box-shadow: 0 0 0 5px rgba(242, 201, 76, .55); } }
+.ls-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.ls-list button { display: flex; gap: 10px; align-items: center; text-align: left; font: inherit; color: inherit; background: rgba(255, 255, 255, .05); border: 2px solid var(--edge-dark, #3a2a10); padding: 8px 10px; cursor: pointer; }
+.ls-list button b { display: block; font-size: 17px; }
+.ls-list button span { display: block; font-size: 13px; opacity: .8; }
+.ls-list button i { font-style: normal; width: 26px; height: 26px; flex: none; display: grid; place-items: center; background: #2f2418; border: 2px solid #6b5432; color: #f2c94c; }
+.ls-list button.done i { background: #2e6b34; border-color: #8fe08a; color: #fff; }
