@@ -97,7 +97,7 @@ function buildPanel() {
       });
     } else {
       info = '<div class="p-head"><div class="chips">' + names.map(k => '<button class="chip" data-a="selkind" data-k="' + k + '" title="Select only this type"><img alt="" src="' + unitIcon(k, 0) + '"><b>' + kinds[k] + '</b></button>').join('') + '</div>' +
-        '<div class="p-name sm">' + us.length + ' selected</div></div>';
+        '<div class="p-name sm p-cnt">' + us.length + '<br>selected</div></div>';
     }
     const hasVil = us.some(u => u.cls === 'vil'), hasMil = us.some(u => u.cls !== 'vil' && u.cls !== 'boat');
     if (hasVil) {

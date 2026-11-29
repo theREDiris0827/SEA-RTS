@@ -24,8 +24,25 @@ function showMenu(name) {
   if (name === 'load') renderSlots();
   if (name === 'ency') renderEncy();
   if (name) $('menu').scrollTop = 0;
+  fitMenuText();
 }
-const BUILD = '0.9.61 \u00b7 28 Nov 2026';
+// shrink long names (mission rows, brief title, encyclopedia buttons) until they fit on one line
+const FIT_SEL = '.m-row span, .m-brief b';
+function fitMenuText() {
+  requestAnimationFrame(() => {
+    for (const e of document.querySelectorAll(FIT_SEL)) {
+      if (!e.offsetParent) continue;
+      e.style.fontSize = ''; let f = parseFloat(getComputedStyle(e).fontSize);
+      while (e.scrollWidth > e.clientWidth + 1 && f > 10) { f -= 1; e.style.fontSize = f + 'px'; }
+    }
+    // encyclopedia tabs: one shared size, so every tab looks the same
+    const t = $('m-tabs');
+    if (t && t.offsetParent) { t.style.fontSize = ''; let f = 16; while (t.scrollWidth > t.clientWidth + 1 && f > 11) { f -= 1; t.style.fontSize = f + 'px'; } }
+  });
+}
+addEventListener('resize', fitMenuText);
+document.addEventListener('change', (e) => { if (e.target && e.target.id === 'm-csel') { encyCiv = e.target.value; renderEncy(); } });
+const BUILD = '0.9.63 \u00b7 29 Nov 2026';
 /* deleting the saved game takes two taps: the first turns the button red and asks */
 let delT = 0;
 // two-tap Delete on the home screen
@@ -310,13 +327,15 @@ function renderEncyList() {
   document.querySelectorAll('#m-tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === encyTab ? 'true' : 'false'));
   const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const cost = (c) => Object.keys(c || {}).map((k) => c[k] + ' ' + k).join(', ');
-  let h = '';
+  let h = '', cf = '';
   // civ filter: one row of buttons above Heroes, Units, Ships and Buildings
   if (encyTab !== 'guide' && encyTab !== 'civs') {
     const cs = encyTab === 'heroes' ? Object.keys(CIV_LABEL) : ['mel', 'maj', 'ayu', 'km'];
     if (encyCiv !== 'all' && !cs.includes(encyCiv)) encyCiv = 'all';
-    h += '<div class="m-cfilt">' + ['all'].concat(cs).map((c) => '<button class="px' + (c === 'all' ? '' : ' cv-' + c) + '" data-m="ecv" data-v="' + c + '" aria-pressed="' + (c === encyCiv) + '">' + (c === 'all' ? 'All' : CIV_LABEL[c]) + '</button>').join('') + '</div>';
+    cf = ['all'].concat(cs).map((c) => '<option value="' + c + '"' + (c === encyCiv ? ' selected' : '') + '>' + (c === 'all' ? 'All civs' : CIV_LABEL[c]) + '</option>').join('');
   }
+  // civ dropdown: takes the chosen civ's colours
+  const cfl = $('m-cfilt'); cfl.hidden = !cf; $('m-csel').innerHTML = cf; cfl.className = 'px m-cfilt' + (encyCiv === 'all' ? '' : ' cv-' + encyCiv);
   if (encyTab === 'heroes') h += renderHeroes();
   else if (encyTab === 'guide') {
     for (const [name, txt] of ENCY_GUIDE) h += '<div class="px m-ent"><div><b>' + name + '</b><span>' + txt + '</span></div></div>';
@@ -340,7 +359,7 @@ function renderEncyList() {
       h += '<div class="m-hgrp m-cap"><span>' + CIV_TITLE[t] + '</span><span>' + n + '</span></div>' + g;
     }
   }
-  $('m-list').innerHTML = h;
+  $('m-list').innerHTML = h; fitMenuText();
 }
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-m]'); if (!el) return;
