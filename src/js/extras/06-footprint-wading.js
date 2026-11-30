@@ -12,8 +12,10 @@
 const FOOT = { towncentre: 2, house: 1, store: 1, granary: 1, tower: 1, barracks: 2, rumahtabib: 2, patirthan: 2, wat: 2, tradepost: 2, palace: 3 };
 for (const k in FOOT) if (BD[k] && !BD[k].fh) BD[k].fh = FOOT[k];
 var WADE = true, PORTWET = true, HOUSEDROP = true;
-// wading is for Skirmish; campaign missions and battles (they have setupObj) keep their own water rules
-function wadeOn() { return WADE && typeof setupObj !== 'function'; }
+// wading (shallow water walkable at half speed) is on everywhere except the missions where water is the defence (Iylia 2026-11-30)
+const NO_WADE_PAGES = ['campaign/ayutthaya-1/', 'campaign/khmer-2/', 'daiviet/', 'naungyo/'];
+const WADE_PAGE = !NO_WADE_PAGES.some((p) => location.pathname.indexOf('/' + p) >= 0);
+function wadeOn() { return WADE && WADE_PAGE; }
 // a Port's deck may stand on free shallow water (never deep)
 Game.prototype.wetOk = function (kind, x, y) {
   const d = BD[kind]; if (!PORTWET || !d || !d.shore || !this.inb(x, y)) return false;
