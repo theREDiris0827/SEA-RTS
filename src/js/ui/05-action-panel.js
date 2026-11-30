@@ -220,6 +220,7 @@ $('panel').addEventListener('click', (e) => {
   else if (a === 'cancel') { const b = sel[0]; if (b && b.isBld) G.cancelQueue(b, +el.dataset.i); panelKey = ''; }
   else if (a === 'fmt') cycleFormation();
   else if (a === 'grpmake') makeGroup();
+  else if (a === 'grpun') { const ids = new Set(selUnits().map((u) => u.id)); for (let j = 0; j < 4; j++) GROUPS[j] = GROUPS[j].filter((id) => !ids.has(id)); toast('Ungrouped.'); updateGroupBar(true); panelKey = ''; }
   else if (a === 'face') toggleFace();
   else if (a === 'btab') { buildTab = k; panelKey = ''; }
   else if (a === 'stance') cycleStance();

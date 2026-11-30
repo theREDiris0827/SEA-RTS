@@ -317,9 +317,12 @@
     const endFace = Math.abs(fx) > 0.05 ? (fx > 0 ? 1 : -1) : 0;
     const lx = -fy, ly = fx;
     // melee (and villagers) take the formation up front; ranged units always line up in rows behind them
-    const sorted = us.slice().sort((a, b) => ORDER_CLS[a.cls] - ORDER_CLS[b.cls]);
+    // (javelins, blowpipes, gunners and ranged elites count as back-row units too)
+    const isBack = (u) => u.ranged || u.cls === 'boat' || u.cls === 'healer';
+    const rank = (u) => (isBack(u) ? 10 : 0) + (ORDER_CLS[u.cls] ?? 3);
+    const sorted = us.slice().sort((a, b) => rank(a) - rank(b));
     const n = sorted.length, sp = 0.95, form = opts.formation || 'box', slots = [];
-    const nBack = sorted.filter(u => u.ranged || u.cls === 'boat' || u.cls === 'healer').length, nFront = n - nBack;
+    const nBack = sorted.filter(isBack).length, nFront = n - nBack;
     const shape = (m, out) => {
       if (form === 'line') {
         const per = Math.min(m, 12);

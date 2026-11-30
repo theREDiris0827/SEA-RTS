@@ -428,7 +428,8 @@
         // the village stands on dry land beside the landing (it may lean a row inland)
         for (const vy of [ty, ty - 1, ty - 2]) {
           if (!land3(vx, vy)) continue;
-          const d = Math.abs(tx - gx) + (gy == null ? 0 : Math.abs(ty - gy)) + (vy !== ty ? 0.5 : 0);
+          let below = 0; for (let x = tx; x < tx + 3; x++) if (this.isWater(x, ty + 3)) below++;
+          const d = Math.abs(tx - gx) + (gy == null ? 0 : Math.abs(ty - gy)) + (vy !== ty ? 0.5 : 0) + (below >= 2 ? 0 : 12);  // the pier is drawn on the bottom edge
           if (d < bd) { bd = d; best = { tx, ty, vx, vy }; }
           break;
         }

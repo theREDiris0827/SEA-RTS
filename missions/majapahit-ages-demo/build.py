@@ -16,7 +16,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'index.html
 
 html = open(SRC, encoding='utf-8').read()
 # demo maps are laid out on 64x48; the main game's skirmish maps are 96x72 since 2026-10-31
-html = html.replace('const W = 96, H = 72,', 'const W = 64, H = 48,').replace('<canvas id="mini" width="192" height="144">', '<canvas id="mini" width="128" height="96">')
+# Rise of Majapahit plays on the full 96x72 map (Iylia 2026-11-30: map too small); mp-sim.js scales its 64x48 layout points
 
 
 def rep(old, new, count=1):

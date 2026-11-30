@@ -104,6 +104,10 @@ const RAIDS = [
 // Kediri's war camp on the far side of the map, where the old enemy town stood. Burning it is optional:
 // it pays well, and Kediri sends no more raids once it is gone
 const CAMP = { tx: 49, ty: 10, guards: { kd_sword: 3, kd_spear: 2, kd_archer: 2 }, spoils: { gold: 250, food: 200 } };
+// the layout points above were drawn on a 64x48 map; scale them to the real map size (96x72 since 2026-11-30)
+{ const sx = W / 64, sy = H / 48, sc = (p) => { p.x = Math.floor(p.x * sx) + 0.5; p.y = Math.floor(p.y * sy) + 0.5; };
+  for (const k in ENTRY) sc(ENTRY[k]); for (const k in LANDINGS) sc(LANDINGS[k]); sc(SEA);
+  CAMP.tx = Math.round(CAMP.tx * sx); CAMP.ty = Math.round(CAMP.ty * sy); }
 // 1331: Sadeng and Keta rise together; Gajah Mada breaks them, and the queen comes to the field
 const FINAL = { land: { ne: { cmdr: 1, rb_guard: 2, rb_sword: 6, rb_spear: 5, rb_archer: 5 }, e: { rb_guard: 1, rb_sword: 4, rb_spear: 4, rb_archer: 4 } },
   sea: { boats: { rb_boat: 4 }, land: [{ at: 'bay', k: 'rb_galley', u: { rb_sword: 3, rb_archer: 3 } }, { at: 'kuala', k: 'rb_galley', u: { rb_spear: 3, rb_sword: 3 } }] }, who: 'sd', final: true };

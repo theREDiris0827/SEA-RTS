@@ -164,7 +164,10 @@ function groupUnits(i) { return GROUPS[i].map(id => G.byId.get(id)).filter(u => 
 function soldiersSel() { return selUnits().filter(u => u.cls !== 'vil'); }
 function grpPanelButtons() {
   const us = soldiersSel(); if (!us.length) return '';
-  let s = '<button class="cmd" data-a="grpmake" title="Save these units as a group (or tap an empty tab above)"><img alt="" src="' + unitIcon(us[0].kind, 0) + '"><span class="nm">Make group</span><span class="ct">&nbsp;</span></button>';
+  // selected units that already sit in a group get Ungroup instead of Make group
+  const inGrp = GROUPS.some((g) => us.some((u) => g.includes(u.id)));
+  let s = inGrp ? '<button class="cmd" data-a="grpun" title="Take these units out of their group"><img alt="" src="' + unitIcon(us[0].kind, 0) + '"><span class="nm">Ungroup</span><span class="ct">&nbsp;</span></button>'
+    : '<button class="cmd" data-a="grpmake" title="Save these units as a group (or tap an empty tab above)"><img alt="" src="' + unitIcon(us[0].kind, 0) + '"><span class="nm">Make group</span><span class="ct">&nbsp;</span></button>';
   if (us.some(u => u.layer !== 1)) s += '<button class="cmd' + (mode && mode.kind === 'face' ? ' on' : '') + '" data-a="face" title="Press where they should stand, then drag to face"><img alt="" src="' + faceIcon() + '"><span class="nm">Face</span><span class="ct">&nbsp;</span></button>';
   return s;
 }
@@ -173,7 +176,7 @@ function saveGroup(i, add) {
   const ids = new Set(add ? groupUnits(i).map(u => u.id) : []); for (const u of us) ids.add(u.id);
   // a unit belongs to one group at a time
   for (let j = 0; j < 4; j++) if (j !== i) GROUPS[j] = GROUPS[j].filter(id => !ids.has(id));
-  GROUPS[i] = [...ids]; toast((add ? 'Added to group ' : 'Saved as group ') + (i + 1) + '.'); updateGroupBar(true);
+  GROUPS[i] = [...ids]; toast((add ? 'Added to group ' : 'Saved as group ') + (i + 1) + '.'); updateGroupBar(true); panelKey = '';
 }
 function makeGroup() {
   let i = GROUPS.findIndex((g, j) => !groupUnits(j).length);
@@ -225,7 +228,7 @@ function openGrpMenu(i, btn) {
   const b = (t, f) => { const e = document.createElement('button'); e.className = 'cmd'; e.style.cssText = 'width:auto;min-width:170px;height:40px;min-height:0;padding:0 10px;display:flex;align-items:center;justify-content:flex-start'; e.innerHTML = '<span class="nm" style="font-size:14px">' + t + '</span>'; e.onclick = (ev) => { ev.stopPropagation(); f(); closeGrpMenu(); }; grpMenu.appendChild(e); };
   b('Group ' + (i + 1) + ': add selected', () => saveGroup(i, true));
   b('Replace with selected', () => saveGroup(i, false));
-  b('Clear group ' + (i + 1), () => { GROUPS[i] = []; updateGroupBar(true); });
+  b('Ungroup ' + (i + 1), () => { GROUPS[i] = []; updateGroupBar(true); panelKey = ''; });
   document.body.appendChild(grpMenu);
   setTimeout(() => document.addEventListener('pointerdown', function off(ev) { if (grpMenu && !grpMenu.contains(ev.target)) { closeGrpMenu(); document.removeEventListener('pointerdown', off, true); } }, true), 0);
 }
@@ -236,7 +239,8 @@ document.addEventListener('pointerdown', (e) => {
   const up = () => { clearTimeout(t); btn.removeEventListener('pointerup', up); btn.removeEventListener('pointerleave', up); if (!held) pickGroup(i); updateGroupBar(true); };
   btn.addEventListener('pointerup', up); btn.addEventListener('pointerleave', () => clearTimeout(t), { once: true });
 });
-document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('.grp')) e.preventDefault(); });
+// right-click a group tab (computer) opens the same menu as holding it
+document.addEventListener('contextmenu', (e) => { const g = e.target.closest && e.target.closest('.grp'); if (!g) return; e.preventDefault(); if (groupUnits(+g.dataset.g).length) openGrpMenu(+g.dataset.g, g); });
 window.addEventListener('keydown', (e) => {
   if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (typeof started === 'undefined' || !started || paused) return;

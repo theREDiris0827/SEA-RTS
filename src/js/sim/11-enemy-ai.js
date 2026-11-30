@@ -279,7 +279,7 @@
     return false;
   }
 }
-const ORDER_CLS = { spear: 0, sword: 1, elite: 1, vil: 2, archer: 3, healer: 3.5, siege: 3.8, boat: 4, ship: 4, animal: 5 };
+const ORDER_CLS = { spear: 0, sword: 1, elite: 1, vil: 2, skirm: 2.9, archer: 3, healer: 3.5, siege: 3.8, boat: 4, ship: 4, animal: 5 };
 const HEAL_CALM = 3;   // a unit hit within the last 3 s can't be healed (no healing mid-fight)
 if (typeof module !== 'undefined') module.exports = { Game, UD, BD, NK, W, H, T, STEP, STARTS, rectDist };
 
