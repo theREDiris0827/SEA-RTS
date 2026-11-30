@@ -99,7 +99,7 @@ rep("+ cmdBtn('navy', 'navy', unitIcon('light', 0), 'Navy', null, 'Select all wa
     "+ cmdBtn('elephants', 'elephants', unitIcon('chang', 0), 'Elephants', null, 'Select all your war elephants')")
 rep("(b.team === 2 ? 'Neutral' : own ? civRole(b.kind, b.team) + ' \\u00b7 tap for more' : CIV_TITLE[CV(b.team)] + ' \\u00b7 ' + civRole(b.kind, b.team))", "(own ? 'Ayutthaya' : b.team === 2 ? 'Khmer temple' : 'Khmer')")
 rep("    if (own) cmds += '<button class=\"cmd\" data-a=\"desel\"", "    cmds += ayBldCmds(b);\n    if (own) cmds += '<button class=\"cmd\" data-a=\"desel\"")
-rep("    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (S)\">", "    cmds += ayUnitCmds(us);\n    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (S)\">")
+rep("    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (X)\">", "    cmds += ayUnitCmds(us);\n    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (X)\">")
 rep("  else if (a === 'desel') { select([]); mode = null; }",
     "  else if (ayPanelAction(a, el)) { /* handled */ }\n  else if (a === 'desel') { select([]); mode = null; }")
 rep("(u.team === 1 ? CIV_TITLE[CV(1)] + ' ' : '')", "(u.team === 1 ? 'Khmer ' : '')")

@@ -106,7 +106,7 @@ rep("cmdBtn('tc', 'tc', bldIcon('towncentre', 0), 'Town', null, 'Jump to your To
 rep("+ cmdBtn('navy', 'navy', unitIcon('light', 0), 'Navy', null, 'Select all warships')",
     "+ cmdBtn('navy', 'navy', unitIcon('light', 0), 'Navy', null, 'Select all warships') + (G.M && !G.M.finalOn && !G.M.active ? cmdBtn('callraid', 'callraid', resIcon('amove'), 'Next raid', null, 'Bring the next raid now (bonus gold)') : '')")
 rep("    if (own) cmds += '<button class=\"cmd\" data-a=\"desel\"", "    cmds += mrBldCmds(b);\n    if (own) cmds += '<button class=\"cmd\" data-a=\"desel\"")
-rep("    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (S)\">", "    cmds += mrUnitCmds(us);\n    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (S)\">")
+rep("    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (X)\">", "    cmds += mrUnitCmds(us);\n    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (X)\">")
 rep("  else if (a === 'desel') { select([]); mode = null; }",
     "  else if (mrPanelAction(a, el)) { /* handled */ }\n  else if (a === 'desel') { select([]); mode = null; }")
 rep("(u.team === 1 ? CIV_TITLE[CV(1)] + ' ' : '')", "''")

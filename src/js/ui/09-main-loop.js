@@ -10,8 +10,8 @@ function frame(ts) {
       acc += dt * speed; let n = 0;
       while (acc >= STEP && n < 9) { G.update(STEP); acc -= STEP; n++; }
       if (n >= 9) acc = 0;
-      const kx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft ? 1 : 0);
-      const ky = (keys.arrowdown ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
+      const kx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0);  // WASD or arrows scroll the map
+      const ky = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
       if (kx || ky) { cam.x += kx * 700 * dt / view.zoom; cam.y += ky * 700 * dt / view.zoom; clampCam(); }
       for (const m of markers) m.t -= dt; markers = markers.filter(m => m.t > 0);
     }

@@ -109,7 +109,7 @@ function buildPanel() {
         cmds += cmdBtn('build', k, bldIcon(k, 0), btnName(k, 0), d.cost, civName(k, 0) + ', ' + civRole(k, 0) + ' (' + costTitle(d.cost) + ')', 'data-bk="' + k + '"');
       }
       tabs = '<div class="p-tabs">' + [['eco', 'Economy'], ['mil', 'Military']].map(([t, l]) => '<button class="tab' + (buildTab === t ? ' on' : '') + '" data-a="btab" data-k="' + t + '">' + l + '</button>').join('') +
-        '<button class="tab ico" data-a="stop" title="Stop (S)" aria-label="Stop"><img alt="" src="' + resIcon('stop') + '"></button><button class="tab ico" data-a="desel" title="Deselect" aria-label="Back"><img alt="" src="' + resIcon('back') + '"></button></div>';
+        '<button class="tab ico" data-a="stop" title="Stop (X)" aria-label="Stop"><img alt="" src="' + resIcon('stop') + '"></button><button class="tab ico" data-a="desel" title="Deselect" aria-label="Back"><img alt="" src="' + resIcon('back') + '"></button></div>';
       const ln = Object.keys(later).map(A => A + ': ' + later[A].join(', ')).join(' \u00b7 ');
       if (ln) extra2 = '<div class="p-later">' + ln + '</div>';
     }
@@ -121,7 +121,7 @@ function buildPanel() {
     }
     if (us.some(u => UD[u.kind].troops)) cmds += cmdBtn('unload', 'unload', resIcon('army'), 'Land', null, 'Put the troops ashore at the nearest beach');
     if (!hasVil) {
-      cmds += '<button class="cmd" data-a="stop" title="Stop (S)"><img alt="" src="' + resIcon('stop') + '"><span class="nm">Stop</span><span class="ct">&nbsp;</span></button>';
+      cmds += '<button class="cmd" data-a="stop" title="Stop (X)"><img alt="" src="' + resIcon('stop') + '"><span class="nm">Stop</span><span class="ct">&nbsp;</span></button>';
       cmds += '<button class="cmd" data-a="desel" title="Deselect"><img alt="" src="' + resIcon('back') + '"><span class="nm">Back</span><span class="ct">&nbsp;</span></button>';
     }
   } else if (single && single.isBld) {

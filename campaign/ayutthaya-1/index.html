@@ -6993,9 +6993,9 @@ window.addEventListener('keydown', (e) => {
   else if (paused) return;
   else if (e.key === '.') cycleIdle();
   else if (e.key.toLowerCase() === 'h') { const tc = G.buildings.find(b => b.team === 0 && b.kind === 'towncentre'); if (tc) centerOn(tc.x, tc.y); }
-  else if (e.key.toLowerCase() === 'a' && selUnits().some(u => u.cls !== 'vil')) { mode = mode && mode.kind === 'amove' ? null : { kind: 'amove' }; panelKey = ''; }
+  else if (e.key.toLowerCase() === 'q' && selUnits().some(u => u.cls !== 'vil')) { mode = mode && mode.kind === 'amove' ? null : { kind: 'amove' }; panelKey = ''; }
   else if (e.key.toLowerCase() === 'f') cycleFormation();
-  else if (e.key.toLowerCase() === 's' && selUnits().length) stopSel();
+  else if (e.key.toLowerCase() === 'x' && selUnits().length) stopSel();
   else if (e.key === 'Enter' && mode && mode.kind === 'place') tryPlace(false);
 });
 window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
@@ -7112,7 +7112,7 @@ function buildPanel() {
         cmds += cmdBtn('build', k, bldIcon(k, 0), btnName(k, 0), d.cost, civName(k, 0) + ', ' + civRole(k, 0) + ' (' + costTitle(d.cost) + ')', 'data-bk="' + k + '"');
       }
       tabs = '<div class="p-tabs">' + [['eco', 'Economy'], ['mil', 'Military']].map(([t, l]) => '<button class="tab' + (buildTab === t ? ' on' : '') + '" data-a="btab" data-k="' + t + '">' + l + '</button>').join('') +
-        '<button class="tab ico" data-a="stop" title="Stop (S)" aria-label="Stop"><img alt="" src="' + resIcon('stop') + '"></button><button class="tab ico" data-a="desel" title="Deselect" aria-label="Back"><img alt="" src="' + resIcon('back') + '"></button></div>';
+        '<button class="tab ico" data-a="stop" title="Stop (X)" aria-label="Stop"><img alt="" src="' + resIcon('stop') + '"></button><button class="tab ico" data-a="desel" title="Deselect" aria-label="Back"><img alt="" src="' + resIcon('back') + '"></button></div>';
       const ln = Object.keys(later).map(A => A + ': ' + later[A].join(', ')).join(' \u00b7 ');
       if (ln) extra2 = '<div class="p-later">' + ln + '</div>';
     }
@@ -7125,7 +7125,7 @@ function buildPanel() {
     if (us.some(u => UD[u.kind].troops)) cmds += cmdBtn('unload', 'unload', resIcon('army'), 'Land', null, 'Put the troops ashore at the nearest beach');
     if (!hasVil) {
       cmds += mrUnitCmds(us);
-    cmds += '<button class="cmd" data-a="stop" title="Stop (S)"><img alt="" src="' + resIcon('stop') + '"><span class="nm">Stop</span><span class="ct">&nbsp;</span></button>';
+    cmds += '<button class="cmd" data-a="stop" title="Stop (X)"><img alt="" src="' + resIcon('stop') + '"><span class="nm">Stop</span><span class="ct">&nbsp;</span></button>';
       cmds += '<button class="cmd" data-a="desel" title="Deselect"><img alt="" src="' + resIcon('back') + '"><span class="nm">Back</span><span class="ct">&nbsp;</span></button>';
     }
   } else if (single && single.isBld) {
@@ -7423,7 +7423,7 @@ function fitMenuText() {
 }
 addEventListener('resize', fitMenuText);
 document.addEventListener('change', (e) => { if (e.target && e.target.id === 'm-csel') { encyCiv = e.target.value; renderEncy(); } });
-const BUILD = '0.9.64 \u00b7 30 Nov 2026';
+const BUILD = '0.9.65 \u00b7 30 Nov 2026';
 /* deleting the saved game takes two taps: the first turns the button red and asks */
 let delT = 0;
 // two-tap Delete on the home screen
@@ -8054,8 +8054,8 @@ function frame(ts) {
       acc += dt * speed; let n = 0;
       while (acc >= STEP && n < 9) { G.update(STEP); acc -= STEP; n++; }
       if (n >= 9) acc = 0;
-      const kx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft ? 1 : 0);
-      const ky = (keys.arrowdown ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
+      const kx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0);  // WASD or arrows scroll the map
+      const ky = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
       if (kx || ky) { cam.x += kx * 700 * dt / view.zoom; cam.y += ky * 700 * dt / view.zoom; clampCam(); }
       for (const m of markers) m.t -= dt; markers = markers.filter(m => m.t > 0);
     }

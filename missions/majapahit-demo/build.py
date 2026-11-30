@@ -118,7 +118,7 @@ rep("cmdBtn('tc', 'tc', bldIcon('towncentre', 0), 'Town', null, 'Jump to your To
 rep("G.buildings.find(b => b.team === 0 && b.kind === 'towncentre')", "mjHome()", count=3)
 rep("(b.team === 2 ? 'Neutral' : own ? civRole(b.kind, b.team) + ' \\u00b7 tap for more' : CIV_TITLE[CV(b.team)] + ' \\u00b7 ' + civRole(b.kind, b.team))", "(own ? 'Majapahit' : b.team === 2 ? (b.ol ? 'Orang Laut' : 'Neutral') : b.team === 3 ? 'Ayutthaya' : b.ol ? 'Orang Laut, for Singapura' : 'Singapura')")
 rep("    if (own) cmds += '<button class=\"cmd\" data-a=\"desel\"", "    cmds += mjBldCmds(b);\n    if (own) cmds += '<button class=\"cmd\" data-a=\"desel\"")
-rep("    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (S)\">", "    cmds += mjUnitCmds(us);\n    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (S)\">")
+rep("    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (X)\">", "    cmds += mjUnitCmds(us);\n    cmds += '<button class=\"cmd\" data-a=\"stop\" title=\"Stop (X)\">")
 rep("  else if (a === 'desel') { select([]); mode = null; }",
     "  else if (mjPanelAction(a, el)) { /* handled */ }\n  else if (a === 'desel') { select([]); mode = null; }")
 rep("(u.team === 1 ? CIV_TITLE[CV(1)] + ' ' : '')", "(u.team === 1 && !u.ol ? 'Singapura ' : '')")

@@ -121,9 +121,9 @@ window.addEventListener('keydown', (e) => {
   else if (paused) return;
   else if (e.key === '.') cycleIdle();
   else if (e.key.toLowerCase() === 'h') { const tc = G.buildings.find(b => b.team === 0 && b.kind === 'towncentre'); if (tc) centerOn(tc.x, tc.y); }
-  else if (e.key.toLowerCase() === 'a' && selUnits().some(u => u.cls !== 'vil')) { mode = mode && mode.kind === 'amove' ? null : { kind: 'amove' }; panelKey = ''; }
+  else if (e.key.toLowerCase() === 'q' && selUnits().some(u => u.cls !== 'vil')) { mode = mode && mode.kind === 'amove' ? null : { kind: 'amove' }; panelKey = ''; }
   else if (e.key.toLowerCase() === 'f') cycleFormation();
-  else if (e.key.toLowerCase() === 's' && selUnits().length) stopSel();
+  else if (e.key.toLowerCase() === 'x' && selUnits().length) stopSel();
   else if (e.key === 'Enter' && mode && mode.kind === 'place') tryPlace(false);
 });
 window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
