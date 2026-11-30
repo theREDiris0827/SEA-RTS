@@ -20,7 +20,7 @@ function showMenu(name) {
   $('menu').scrollTop = 0;
   if (name === 'home') refreshHome();
   if (name === 'skirmish') syncMenuSegs();
-  if (name === 'settings') { syncMenuSegs(); setVerNote(); const n = slotMetas().filter(Boolean).length; $('m-savenote').textContent = n ? n + ' of 3 save slots in use. Load game lists them.' : 'No game saved. Games save by themselves while you play.'; }
+  if (name === 'settings') { syncMenuSegs(); setVerNote(); syncInstall(); const n = slotMetas().filter(Boolean).length; $('m-savenote').textContent = n ? n + ' of 3 save slots in use. Load game lists them.' : 'No game saved. Games save by themselves while you play.'; }
   if (name === 'load') renderSlots();
   if (name === 'ency') renderEncy();
   if (name) $('menu').scrollTop = 0;
@@ -42,7 +42,7 @@ function fitMenuText() {
 }
 addEventListener('resize', fitMenuText);
 document.addEventListener('change', (e) => { if (e.target && e.target.id === 'm-csel') { encyCiv = e.target.value; renderEncy(); } });
-const BUILD = '0.9.65 \u00b7 30 Nov 2026';
+const BUILD = '0.9.66 \u00b7 30 Nov 2026';
 /* deleting the saved game takes two taps: the first turns the button red and asks */
 let delT = 0;
 // two-tap Delete on the home screen
@@ -70,6 +70,19 @@ function renderSlots() {
 }
 /* version, updates and exit (the installed app has no browser bar to reload or close it) */
 function setVerNote(t) { const e = $('m-vernote'); if (e) e.textContent = t || 'You have version ' + BUILD + '.'; }
+// Settings > Install on this device: the browser offers it once the game can be installed (Chrome, Edge)
+let installEv = null;
+const installedApp = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEv = e; syncInstall(); });
+addEventListener('appinstalled', () => { installEv = null; syncInstall(); });
+function syncInstall() {
+  const b = $('m-install'), n = $('m-pcnote'); if (!b) return;
+  if (installedApp()) { $('m-pc').hidden = true; return; }
+  b.hidden = !installEv;
+  n.textContent = installEv ? 'Puts SEA Kingdoms on your desktop and Start menu with its own icon. It works offline and updates itself.'
+    : 'Open the game in Chrome or Edge and press the Install icon at the right of the address bar. SEA Kingdoms then gets its own icon on your desktop and Start menu, works offline, and updates itself.';
+}
+function installApp() { if (!installEv) return; installEv.prompt(); installEv.userChoice.then(() => { installEv = null; syncInstall(); }); }
 // Settings > Check for updates
 function checkForUpdate() {
   saveGame();
@@ -386,6 +399,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'delsave') { for (let i = 0; i < SLOT_N; i++) slotDel(i); curSlot = null; refreshHome(); toastMenu('All saved games deleted.'); }
   else if (a === 'delcont') { if (el.classList.contains('ask')) { const i = slotNewest(); if (i >= 0) slotDel(i); if (curSlot === i) curSlot = null; refreshHome(); toastMenu('Saved game deleted.'); } else delAsk(true); }
   else if (a === 'update') checkForUpdate();
+  else if (a === 'install') installApp();
   else if (a === 'exit') exitApp();
 });
 document.querySelectorAll('[data-site]').forEach((a) => { a.href = SITE + a.dataset.site; if (SITE !== './') { a.target = '_blank'; a.rel = 'noopener'; } });

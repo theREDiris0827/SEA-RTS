@@ -300,6 +300,7 @@ button.px:active, a.px:active { transform: translateY(2px); box-shadow: inset 0 
 .m-tile b { font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: clip; }
 @media (max-width: 370px) { .m-tile b { font-size: 20px; } }
 .m-learn { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; }
+#m-pc { display: flex; flex-direction: column; gap: 14px; } #m-pc[hidden] { display: none; }
 .m-learn b { font-size: 24px; } .m-learn small { margin: 0; }
 .m-foot { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 24px; }
 .m-ico { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; }

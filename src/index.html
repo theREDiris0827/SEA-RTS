@@ -8,8 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SEA Kingdoms">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>:root{color-scheme:dark}html,body{margin:0;background:#0b1612}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>SEA RTS Pixel Game</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap">
@@ -152,6 +153,10 @@
         <div class="m-lbl">Version</div>
         <p class="m-note" id="m-vernote"></p>
         <button class="px m-learn" data-m="update"><b>Check for updates</b></button>
+        <div id="m-pc"><div class="m-lbl">Play on a computer</div>
+        <button class="px m-learn" data-m="install" id="m-install" hidden><b>Install on this device</b></button>
+        <p class="m-note" id="m-pcnote">Open the game in Chrome or Edge and press the Install icon at the right of the address bar. SEA Kingdoms then gets its own icon on your desktop and Start menu, works offline, and updates itself.</p>
+        <a class="px m-learn" href="sea-kingdoms.ico" download="SEA Kingdoms.ico"><b>Download the icon file</b></a></div>
         <div class="m-lbl">Saved game</div>
         <p class="m-note" id="m-savenote"></p>
         <button class="px m-learn" data-m="delsave"><b>Delete all saved games</b></button>
