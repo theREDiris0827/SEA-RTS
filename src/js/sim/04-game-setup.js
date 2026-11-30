@@ -414,6 +414,8 @@
   // place a neutral Orang Laut village with its landing
   addVillage(gx, gy) {
     const land3 = (tx, ty) => { for (let y = ty; y < ty + 3; y++) for (let x = tx; x < tx + 3; x++) if (!this.freeTile(x, y) || this.siteMask[y * W + x]) return false; return true; };
+    // a post's footprint is 2 rows deep (FOOT); its pier deck is its bottom edge, so that edge should meet the water
+    const land2w = (tx, ty) => { for (let y = ty; y < ty + 2; y++) for (let x = tx; x < tx + 3; x++) if (!this.freeTile(x, y) || this.siteMask[y * W + x]) return false; let w = 0; for (let x = tx; x < tx + 3; x++) if (this.isWater(x, ty + 2)) w++; return w >= 2; };
     const shore = (tx, ty) => {
       let water = 0;
       for (let y = ty - 1; y <= ty + 3; y++) for (let x = tx - 1; x <= tx + 3; x++) if ((x < tx || x > tx + 2 || y < ty || y > ty + 2) && this.isWater(x, y)) water++;
@@ -422,14 +424,13 @@
     let best = null, bd = 1e9;
     const y0 = gy == null ? Math.round(22 * MSY) : Math.max(2, gy - 10), y1 = gy == null ? H - 4 : Math.min(H - 4, gy + 10), gr = Math.round(8 * MSX);
     for (let ty = y0; ty < y1; ty++) for (let tx = Math.max(2, gx - gr); tx <= Math.min(W - 5, gx + gr); tx++) {
-      if (!land3(tx, ty) || !shore(tx, ty)) continue;
+      const wet = land2w(tx, ty); if (!wet && (!land3(tx, ty) || !shore(tx, ty))) continue;
       if (this.starts.some(st => Math.hypot(tx + 1.5 - st.x - 1.5, ty + 1.5 - st.y - 1.5) < 9)) continue;
       for (const vx of [tx - 3, tx + 3]) {
         // the village stands on dry land beside the landing (it may lean a row inland)
         for (const vy of [ty, ty - 1, ty - 2]) {
           if (!land3(vx, vy)) continue;
-          let below = 0; for (let x = tx; x < tx + 3; x++) if (this.isWater(x, ty + 3)) below++;
-          const d = Math.abs(tx - gx) + (gy == null ? 0 : Math.abs(ty - gy)) + (vy !== ty ? 0.5 : 0) + (below >= 2 ? 0 : 12);  // the pier is drawn on the bottom edge
+          const d = Math.abs(tx - gx) + (gy == null ? 0 : Math.abs(ty - gy)) + (vy !== ty ? 0.5 : 0) + (wet ? 0 : 12);  // prefer a deck right on the water
           if (d < bd) { bd = d; best = { tx, ty, vx, vy }; }
           break;
         }

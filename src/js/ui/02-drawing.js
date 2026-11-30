@@ -178,19 +178,6 @@ function paintFisher(u, x0, y0, f) {
   const c = (u.gt || 0) / 10; if (c > 0.8) { const q = (c - 0.8) / 0.2; ctx.fillStyle = '#d8e4ea'; ctx.fillRect(fx - 3, fy - 4 - q * 12, 6, 3); ctx.fillStyle = '#8fa4b0'; ctx.fillRect(fx + 2, fy - 4 - q * 12, 2, 3); }
 }
 // draw one building with fire, flags and bars
-// a trading post's jetty: plank walk and posts running out over the water below its landing
-function paintJetty(b, px, by, size) {
-  const ty = b.ty + (b.h || b.size); let n = 0;
-  while (n < 3 && !G.isWater(b.tx + 1, ty + n)) n++;      // walk across the beach to the water's edge
-  if (n >= 3) return;
-  n++;                                                     // and one tile out over the water
-  const x0 = px + TILE * 0.85, jw = TILE * 1.3, y0 = by - 10, y1 = by + n * TILE - 4;
-  ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(x0 + 3, y0 + 4, jw, y1 - y0);
-  ctx.fillStyle = '#5a3a1e'; for (const x of [x0 + 1, x0 + jw - 4]) for (let y = y0 + 10; y < y1; y += 12) ctx.fillRect(x, y, 3, 8);
-  ctx.fillStyle = '#a47a45'; ctx.fillRect(x0, y0, jw, y1 - y0 - 4);
-  ctx.fillStyle = '#7d5b30'; for (let y = y0 + 3; y < y1 - 4; y += 4) ctx.fillRect(x0, y, jw, 1);
-  ctx.fillStyle = '#c99b5d'; ctx.fillRect(x0, y0, 1, y1 - y0 - 4); ctx.fillRect(x0 + jw - 1, y0, 1, y1 - y0 - 4);
-}
 function paintBuilding(b) {
   if (b.kind === 'rafthouse' && b.done) { paintRaftHouse(b); return; }
   const bh = b.h || b.size, px = b.tx * TILE, py = (b.ty + bh - b.size) * TILE, size = b.size, w = size * TILE, flat = FIELD[b.kind];
@@ -199,7 +186,6 @@ function paintBuilding(b) {
   const spr = buildingSprite(b.kind, b.team, lvl);
   const dx = px + (w - spr.width) / 2, dy = flat ? py : py + w - spr.height + 2;
   if (!flat) shadow(px + w / 2, py + w - 6, w * 0.46, w * 0.2, 0.26);
-  if (b.kind === 'tradepost' && b.done) paintJetty(b, px, py + w, size);
   if (b.done || flat) {
     if (flat && !b.done) ctx.globalAlpha = 0.35 + 0.4 * b.progress;
     ctx.drawImage(spr, dx, dy);

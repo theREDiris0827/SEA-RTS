@@ -123,7 +123,7 @@ function btnName(kind, team) { const e = enName(kind, team); return shortName(ki
 function fullName(kind, team) { const e = enName(kind, team); return civName(kind, team) + (e ? ' (' + e + ')' : ''); }
 
 const BD = {
-  towncentre: { name: 'Town Centre', size: 3, hp: 1200, pop: 8, drop: ['food', 'wood', 'gold'], train: ['villager'], atk: { dmg: 5, range: 7, rate: 2 }, sight: 10, cost: {}, time: 0, garrison: 15 },
+  towncentre: { name: 'Town Centre', size: 3, hp: 1200, pop: 15, drop: ['food', 'wood', 'gold'], train: ['villager'], atk: { dmg: 5, range: 7, rate: 2 }, sight: 10, cost: {}, time: 0, garrison: 15 },
   house: { name: 'House', size: 2, hp: 300, pop: 10, cost: { wood: 30 }, time: 14, sight: 4 },
   // one drop-off for wood and gold (the old Timber Mill and Gold Mine became Storehouses)
   store: { name: 'Storehouse', size: 2, hp: 400, cost: { wood: 100 }, time: 18, drop: ['wood', 'gold'], sight: 4 },
