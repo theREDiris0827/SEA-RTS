@@ -42,7 +42,7 @@ function fitMenuText() {
 }
 addEventListener('resize', fitMenuText);
 document.addEventListener('change', (e) => { if (e.target && e.target.id === 'm-csel') { encyCiv = e.target.value; renderEncy(); } });
-const BUILD = '0.9.63 \u00b7 29 Nov 2026';
+const BUILD = '0.9.64 \u00b7 30 Nov 2026';
 /* deleting the saved game takes two taps: the first turns the button red and asks */
 let delT = 0;
 // two-tap Delete on the home screen
