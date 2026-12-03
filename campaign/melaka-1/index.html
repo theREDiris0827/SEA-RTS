@@ -2609,7 +2609,9 @@ class Game {
   // a building is finished
   finishBuilding(b) {
     b.done = true; b.progress = 1; b.hp = b.maxHp;
-    if (b.team === 0) this.msg(civName(b.kind, 0) + ' complete.');
+    // a wall or palisade line says "complete" once, when its last nearby piece is done
+    const lineLeft = BD[b.kind].line && this.buildings.some((o) => o !== b && o.kind === b.kind && o.team === b.team && !o.done && o.hp > 0 && Math.hypot(o.x - b.x, o.y - b.y) <= 3.2);
+    if (b.team === 0 && !lineLeft) this.msg(civName(b.kind, 0) + ' complete.');
     for (const u of this.units) {
       if (u.hp <= 0 || u.order.t !== 'build' || u.order.id !== b.id) continue;
       this.idleOrder(u);
@@ -7412,7 +7414,7 @@ function fitMenuText() {
 }
 addEventListener('resize', fitMenuText);
 document.addEventListener('change', (e) => { if (e.target && e.target.id === 'm-csel') { encyCiv = e.target.value; renderEncy(); } });
-const BUILD = '0.9.69 \u00b7 3 Dec 2026';
+const BUILD = '0.9.70 \u00b7 3 Dec 2026';
 /* deleting the saved game takes two taps: the first turns the button red and asks */
 let delT = 0;
 // two-tap Delete on the home screen

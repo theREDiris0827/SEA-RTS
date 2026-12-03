@@ -16,39 +16,39 @@ Every chapter of the game: where it sits in `index.html`, what it does, the numb
 | [SIM 6 · Finding the way](#sim-6--finding-the-way) | `src/js/sim/06-paths-and-searching.js` | 1653 to 1834 |
 | [SIM 7 · Orders](#sim-7--orders) | `src/js/sim/07-orders.js` | 1835 to 2192 |
 | [SIM 8 · Building and training](#sim-8--building-and-training) | `src/js/sim/08-building-training.js` | 2193 to 2407 |
-| [SIM 9 · Every tick: buildings, soldiers, fire](#sim-9--every-tick-buildings-soldiers-fire) | `src/js/sim/09-every-tick.js` | 2408 to 2890 |
-| [SIM 10 · Gathering, repairing, damage](#sim-10--gathering-repairing-damage) | `src/js/sim/10-gather-repair-damage.js` | 2891 to 3234 |
-| [SIM 11 · What you tapped, and the enemy AI](#sim-11--what-you-tapped-and-the-enemy-ai) | `src/js/sim/11-enemy-ai.js` | 3235 to 3519 |
-| [ART 1 · Drawing basics](#art-1--drawing-basics) | `src/js/art/01-core.js` | 3520 to 3589 |
-| [ART 2 · People](#art-2--people) | `src/js/art/02-people.js` | 3590 to 3802 |
-| [ART 3 · Nature](#art-3--nature) | `src/js/art/03-nature.js` | 3803 to 3849 |
-| [ART 4 · Ships](#art-4--ships) | `src/js/art/04-ships.js` | 3850 to 4025 |
-| [ART 5 · Melaka and Majapahit buildings](#art-5--melaka-and-majapahit-buildings) | `src/js/art/05-melaka-majapahit-buildings.js` | 4026 to 4353 |
-| [ART 6 · Ayutthaya](#art-6--ayutthaya) | `src/js/art/06-ayutthaya.js` | 4354 to 5264 |
-| [ART 7 · Soldiers through the ages](#art-7--soldiers-through-the-ages) | `src/js/art/07-age-looks.js` | 5265 to 5609 |
-| [ART 8 · Shared buildings and walls](#art-8--shared-buildings-and-walls) | `src/js/art/08-shared-buildings.js` | 5610 to 5831 |
-| [ART 9 · Icons](#art-9--icons) | `src/js/art/09-icons.js` | 5832 to 5875 |
-| [ART 10 · Ground](#art-10--ground) | `src/js/art/10-terrain.js` | 5876 to 5967 |
-| [SCREEN 1 · Screen, camera, fog](#screen-1--screen-camera-fog) | `src/js/ui/01-screen-camera-fog.js` | 5968 to 6088 |
-| [SCREEN 2 · Drawing the battlefield](#screen-2--drawing-the-battlefield) | `src/js/ui/02-drawing.js` | 6089 to 6589 |
-| [SCREEN 3 · Selecting and giving orders](#screen-3--selecting-and-giving-orders) | `src/js/ui/03-selecting.js` | 6590 to 6793 |
-| [SCREEN 4 · Touch, mouse and keys](#screen-4--touch-mouse-and-keys) | `src/js/ui/04-touch-mouse-keys.js` | 6794 to 6924 |
-| [SCREEN 5 · Action panel](#screen-5--action-panel) | `src/js/ui/05-action-panel.js` | 6925 to 7162 |
-| [SCREEN 6 · Top bar, game flow and saves](#screen-6--top-bar-game-flow-and-saves) | `src/js/ui/06-hud-saves.js` | 7163 to 7299 |
-| [SCREEN 7 · Menus and encyclopedia](#screen-7--menus-and-encyclopedia) | `src/js/ui/07-menus-encyclopedia.js` | 7300 to 7718 |
-| [SCREEN 8 · Sound](#screen-8--sound) | `src/js/ui/08-sound.js` | 7719 to 7975 |
-| [SCREEN 9 · Main loop](#screen-9--main-loop) | `src/js/ui/09-main-loop.js` | 7976 to 8016 |
-| [EXTRA 1 · Calm map look and new maps](#extra-1--calm-map-look-and-new-maps) | `src/js/extras/01-maps.js` | 8017 to 8545 |
-| [EXTRA 2 · Animals and kerbau](#extra-2--animals-and-kerbau) | `src/js/extras/02-animals-kerbau.js` | 8546 to 9036 |
-| [EXTRA 3 · Smarter AI](#extra-3--smarter-ai) | `src/js/extras/03-ai-plus.js` | 9037 to 9084 |
-| [EXTRA 4 · Groups, facing and taps](#extra-4--groups-facing-and-taps) | `src/js/extras/04-groups-facing-taps.js` | 9085 to 9335 |
-| [EXTRA 5 · Compact screen](#extra-5--compact-screen) | `src/js/extras/05-compact-hud.js` | 9336 to 9461 |
-| [EXTRA 6 · Base footprints, wading, wet ports, house drop-off](#extra-6--base-footprints-wading-wet-ports-house-drop-off) | `src/js/extras/06-footprint-wading.js` | 9462 to 9511 |
-| [EXTRA 7 · Fire Arrows research](#extra-7--fire-arrows-research) | `src/js/extras/07-fire-arrows.js` | 9512 to 9578 |
-| [EXTRA 8 · Khmer](#extra-8--khmer) | `src/js/extras/08-khmer.js` | 9579 to 11916 |
-| [EXTRA 9 · The computer's Ayutthaya households](#extra-9--the-computers-ayutthaya-households) | `src/js/extras/09-ai-households.js` | 11917 to 11991 |
-| [EXTRA 10 · Computer-player fixes](#extra-10--computer-player-fixes) | `src/js/extras/10-ai-fixes.js` | 11992 to 12096 |
-| [EXTRA 11 · Rowing oars](#extra-11--rowing-oars) | `src/js/extras/11-oar-animation.js   (drafted by the demos thread, added in v0.9.53)` | 12097 to 12118 |
+| [SIM 9 · Every tick: buildings, soldiers, fire](#sim-9--every-tick-buildings-soldiers-fire) | `src/js/sim/09-every-tick.js` | 2408 to 2892 |
+| [SIM 10 · Gathering, repairing, damage](#sim-10--gathering-repairing-damage) | `src/js/sim/10-gather-repair-damage.js` | 2893 to 3236 |
+| [SIM 11 · What you tapped, and the enemy AI](#sim-11--what-you-tapped-and-the-enemy-ai) | `src/js/sim/11-enemy-ai.js` | 3237 to 3521 |
+| [ART 1 · Drawing basics](#art-1--drawing-basics) | `src/js/art/01-core.js` | 3522 to 3591 |
+| [ART 2 · People](#art-2--people) | `src/js/art/02-people.js` | 3592 to 3804 |
+| [ART 3 · Nature](#art-3--nature) | `src/js/art/03-nature.js` | 3805 to 3851 |
+| [ART 4 · Ships](#art-4--ships) | `src/js/art/04-ships.js` | 3852 to 4027 |
+| [ART 5 · Melaka and Majapahit buildings](#art-5--melaka-and-majapahit-buildings) | `src/js/art/05-melaka-majapahit-buildings.js` | 4028 to 4355 |
+| [ART 6 · Ayutthaya](#art-6--ayutthaya) | `src/js/art/06-ayutthaya.js` | 4356 to 5266 |
+| [ART 7 · Soldiers through the ages](#art-7--soldiers-through-the-ages) | `src/js/art/07-age-looks.js` | 5267 to 5611 |
+| [ART 8 · Shared buildings and walls](#art-8--shared-buildings-and-walls) | `src/js/art/08-shared-buildings.js` | 5612 to 5833 |
+| [ART 9 · Icons](#art-9--icons) | `src/js/art/09-icons.js` | 5834 to 5877 |
+| [ART 10 · Ground](#art-10--ground) | `src/js/art/10-terrain.js` | 5878 to 5969 |
+| [SCREEN 1 · Screen, camera, fog](#screen-1--screen-camera-fog) | `src/js/ui/01-screen-camera-fog.js` | 5970 to 6090 |
+| [SCREEN 2 · Drawing the battlefield](#screen-2--drawing-the-battlefield) | `src/js/ui/02-drawing.js` | 6091 to 6591 |
+| [SCREEN 3 · Selecting and giving orders](#screen-3--selecting-and-giving-orders) | `src/js/ui/03-selecting.js` | 6592 to 6795 |
+| [SCREEN 4 · Touch, mouse and keys](#screen-4--touch-mouse-and-keys) | `src/js/ui/04-touch-mouse-keys.js` | 6796 to 6926 |
+| [SCREEN 5 · Action panel](#screen-5--action-panel) | `src/js/ui/05-action-panel.js` | 6927 to 7164 |
+| [SCREEN 6 · Top bar, game flow and saves](#screen-6--top-bar-game-flow-and-saves) | `src/js/ui/06-hud-saves.js` | 7165 to 7301 |
+| [SCREEN 7 · Menus and encyclopedia](#screen-7--menus-and-encyclopedia) | `src/js/ui/07-menus-encyclopedia.js` | 7302 to 7720 |
+| [SCREEN 8 · Sound](#screen-8--sound) | `src/js/ui/08-sound.js` | 7721 to 7977 |
+| [SCREEN 9 · Main loop](#screen-9--main-loop) | `src/js/ui/09-main-loop.js` | 7978 to 8018 |
+| [EXTRA 1 · Calm map look and new maps](#extra-1--calm-map-look-and-new-maps) | `src/js/extras/01-maps.js` | 8019 to 8547 |
+| [EXTRA 2 · Animals and kerbau](#extra-2--animals-and-kerbau) | `src/js/extras/02-animals-kerbau.js` | 8548 to 9038 |
+| [EXTRA 3 · Smarter AI](#extra-3--smarter-ai) | `src/js/extras/03-ai-plus.js` | 9039 to 9086 |
+| [EXTRA 4 · Groups, facing and taps](#extra-4--groups-facing-and-taps) | `src/js/extras/04-groups-facing-taps.js` | 9087 to 9337 |
+| [EXTRA 5 · Compact screen](#extra-5--compact-screen) | `src/js/extras/05-compact-hud.js` | 9338 to 9463 |
+| [EXTRA 6 · Base footprints, wading, wet ports, house drop-off](#extra-6--base-footprints-wading-wet-ports-house-drop-off) | `src/js/extras/06-footprint-wading.js` | 9464 to 9513 |
+| [EXTRA 7 · Fire Arrows research](#extra-7--fire-arrows-research) | `src/js/extras/07-fire-arrows.js` | 9514 to 9580 |
+| [EXTRA 8 · Khmer](#extra-8--khmer) | `src/js/extras/08-khmer.js` | 9581 to 11918 |
+| [EXTRA 9 · The computer's Ayutthaya households](#extra-9--the-computers-ayutthaya-households) | `src/js/extras/09-ai-households.js` | 11919 to 11993 |
+| [EXTRA 10 · Computer-player fixes](#extra-10--computer-player-fixes) | `src/js/extras/10-ai-fixes.js` | 11994 to 12098 |
+| [EXTRA 11 · Rowing oars](#extra-11--rowing-oars) | `src/js/extras/11-oar-animation.js   (drafted by the demos thread, added in v0.9.53)` | 12099 to 12120 |
 | Styles | `src/css/game.css` | inside `<style>` |
 | Page layout (menus, HUD) | `src/index.html` | outside the script and styles |
 
@@ -315,7 +315,7 @@ Where a building may go, laying walls in lines, the build queue, population, and
 
 ## SIM 9 · Every tick: buildings, soldiers, fire
 
-`src/js/sim/09-every-tick.js` · lines 2408 to 2890
+`src/js/sim/09-every-tick.js` · lines 2408 to 2892
 
 Runs 30 times a second: buildings train and heal, soldiers pick fights by stance, healers heal, ships shoot, buildings burn.
 
@@ -336,30 +336,30 @@ Runs 30 times a second: buildings train and heal, soldiers pick fights by stance
 | `householdTick` | 2477 | Ayutthaya households pay food |
 | `updateBuilding` | 2487 | one tick for a building: build, train, shoot, heal |
 | `finishBuilding` | 2548 | a building is finished |
-| `updateUnit` | 2570 | one tick for a unit: cooldowns, then its current order |
-| `doIdle` | 2614 | what an idle unit does (look for enemies by stance) |
-| `guardOrder` | 2640 | stances: 'agg' chases whatever it sees, 'def' (default) chases up to 11 tiles from its post then walks back, 'hold' never moves |
-| `orderReturn` | 2642 | walk back to the post; a soldier hit on the way fights back instead of ignoring it |
-| `breach` | 2644 | a land soldier whose way is walled off attacks the enemy wall piece that is most in the way to (gx, gy) |
-| `doAMove` | 2655 | attack-move step |
-| `doAttack` | 2671 | chase and hit a target |
-| `doWander` | 2723 | animals wander |
-| `doFlee` | 2735 | animals run from hunters |
-| `doTrade` | 2747 | trade ship: sail to the Trading Post, load goods, sail home to the nearest Port and get paid by distance |
-| `canHeal` | 2771 | healing: allies on land, hurt, and out of combat for HEAL_CALM seconds |
-| `healOne` | 2773 | heal one unit |
-| `healStep` | 2775 | idle healer: heal what's in reach, or walk over to the worst-hurt ally it can see |
-| `doHeal` | 2799 | healer walks to and heals a target |
-| `shipShot` | 2808 | a ship's main weapon: arrows (fire arrows from tier 1), boarding, or cannon (tier 2) |
-| `secShot` | 2822 | secondary weapon (galley archers, flagship arrows) on its own reload |
-| `fireOn` | 2835 | fire on buildings (lore/siege.md, Iylia 2026-10-25), all of it automatic: foot soldiers carry obor torches, gunners throw gunpowder fire pots (two fires at... |
-| `ignite` | 2843 | set a building or wooden ship burning; stacks up to BURN.max |
-| `updateBurning` | 2851 | burning buildings and ships lose hp |
-| `explode` | 2878 | fire ship: burns everything hostile around it and sinks itself |
+| `updateUnit` | 2572 | one tick for a unit: cooldowns, then its current order |
+| `doIdle` | 2616 | what an idle unit does (look for enemies by stance) |
+| `guardOrder` | 2642 | stances: 'agg' chases whatever it sees, 'def' (default) chases up to 11 tiles from its post then walks back, 'hold' never moves |
+| `orderReturn` | 2644 | walk back to the post; a soldier hit on the way fights back instead of ignoring it |
+| `breach` | 2646 | a land soldier whose way is walled off attacks the enemy wall piece that is most in the way to (gx, gy) |
+| `doAMove` | 2657 | attack-move step |
+| `doAttack` | 2673 | chase and hit a target |
+| `doWander` | 2725 | animals wander |
+| `doFlee` | 2737 | animals run from hunters |
+| `doTrade` | 2749 | trade ship: sail to the Trading Post, load goods, sail home to the nearest Port and get paid by distance |
+| `canHeal` | 2773 | healing: allies on land, hurt, and out of combat for HEAL_CALM seconds |
+| `healOne` | 2775 | heal one unit |
+| `healStep` | 2777 | idle healer: heal what's in reach, or walk over to the worst-hurt ally it can see |
+| `doHeal` | 2801 | healer walks to and heals a target |
+| `shipShot` | 2810 | a ship's main weapon: arrows (fire arrows from tier 1), boarding, or cannon (tier 2) |
+| `secShot` | 2824 | secondary weapon (galley archers, flagship arrows) on its own reload |
+| `fireOn` | 2837 | fire on buildings (lore/siege.md, Iylia 2026-10-25), all of it automatic: foot soldiers carry obor torches, gunners throw gunpowder fire pots (two fires at... |
+| `ignite` | 2845 | set a building or wooden ship burning; stacks up to BURN.max |
+| `updateBurning` | 2853 | burning buildings and ships lose hp |
+| `explode` | 2880 | fire ship: burns everything hostile around it and sinks itself |
 
 ## SIM 10 · Gathering, repairing, damage
 
-`src/js/sim/10-gather-repair-damage.js` · lines 2891 to 3234
+`src/js/sim/10-gather-repair-damage.js` · lines 2893 to 3236
 
 Villagers gathering and carrying, repairing and demolishing, building, units pushing apart, and the damage formula. Also fog of war and the win/lose check.
 
@@ -372,26 +372,26 @@ Villagers gathering and carrying, repairing and demolishing, building, units pus
 
 | Name | Line | What it does |
 |---|---|---|
-| `doGather` | 2900 | villager gathers, carries the load to a drop-off, and goes back |
-| `workSpot` | 3000 | where a gatherer stands while working: inside a farm, or hugging the side of a node it walked up to |
-| `doRepair` | 3030 | repair: a full fix takes 1.5x the build time for one villager (more help, faster) and costs half the building's price in wood (at least 25), paid as the... |
-| `canDemolish` | 3052 | knock down your own building: nothing comes back. The Town Centre can't be (losing it loses the game) |
-| `demolish` | 3054 | take down your own building |
-| `doBuild` | 3063 | villager builds |
-| `separate` | 3087 | push units apart so they don't stack |
-| `nudge` | 3109 | small push for one unit |
-| `gunFx` | 3115 | gunpowder at the muzzle: a flash, then thick pale smoke billowing forward and drifting up |
-| `damage` | 3121 | the damage formula: attack + bonus - armour |
-| `onKilled` | 3160 | something died: score, loot, messages |
-| `msg` | 3184 | show a short message |
-| `cleanup` | 3187 | remove the dead |
-| `updateFx` | 3200 | age out effects |
-| `updateFog` | 3214 | recompute what each side can see |
-| `checkEnd` | 3230 | win or lose? |
+| `doGather` | 2902 | villager gathers, carries the load to a drop-off, and goes back |
+| `workSpot` | 3002 | where a gatherer stands while working: inside a farm, or hugging the side of a node it walked up to |
+| `doRepair` | 3032 | repair: a full fix takes 1.5x the build time for one villager (more help, faster) and costs half the building's price in wood (at least 25), paid as the... |
+| `canDemolish` | 3054 | knock down your own building: nothing comes back. The Town Centre can't be (losing it loses the game) |
+| `demolish` | 3056 | take down your own building |
+| `doBuild` | 3065 | villager builds |
+| `separate` | 3089 | push units apart so they don't stack |
+| `nudge` | 3111 | small push for one unit |
+| `gunFx` | 3117 | gunpowder at the muzzle: a flash, then thick pale smoke billowing forward and drifting up |
+| `damage` | 3123 | the damage formula: attack + bonus - armour |
+| `onKilled` | 3162 | something died: score, loot, messages |
+| `msg` | 3186 | show a short message |
+| `cleanup` | 3189 | remove the dead |
+| `updateFx` | 3202 | age out effects |
+| `updateFog` | 3216 | recompute what each side can see |
+| `checkEnd` | 3232 | win or lose? |
 
 ## SIM 11 · What you tapped, and the enemy AI
 
-`src/js/sim/11-enemy-ai.js` · lines 3235 to 3519
+`src/js/sim/11-enemy-ai.js` · lines 3237 to 3521
 
 pick() finds what is under your finger. aiTick() is the computer player: it gathers, builds, trains, ages up, attacks and retreats.
 
@@ -404,17 +404,17 @@ pick() finds what is under your finger. aiTick() is the computer player: it gath
 
 | Name | Line | What it does |
 |---|---|---|
-| `pick` | 3244 | ======================= picking ======================= |
-| `aiTick` | 3270 | ======================= enemy AI (Majapahit) ======================= |
-| `aiFerry` | 3428 | Big Islands: board a wave onto the galleys, sail them over and land it by the enemy base; anyone already ashore over there marches on the nearest enemy... |
-| `aiRetreat` | 3471 | an attack that has clearly failed comes home: under a third left, or still fighting after 3 minutes |
-| `aiBuild` | 3482 | AI places a building near its Town Centre |
-| `aiBuildShore` | 3495 | AI places a port on the coast |
-| `aiBuildNear` | 3505 | AI places a drop-off near resources |
+| `pick` | 3246 | ======================= picking ======================= |
+| `aiTick` | 3272 | ======================= enemy AI (Majapahit) ======================= |
+| `aiFerry` | 3430 | Big Islands: board a wave onto the galleys, sail them over and land it by the enemy base; anyone already ashore over there marches on the nearest enemy... |
+| `aiRetreat` | 3473 | an attack that has clearly failed comes home: under a third left, or still fighting after 3 minutes |
+| `aiBuild` | 3484 | AI places a building near its Town Centre |
+| `aiBuildShore` | 3497 | AI places a port on the coast |
+| `aiBuildNear` | 3507 | AI places a drop-off near resources |
 
 ## ART 1 · Drawing basics
 
-`src/js/art/01-core.js` · lines 3520 to 3589
+`src/js/art/01-core.js` · lines 3522 to 3591
 
 All art is drawn by code, pixel by pixel, then cached as pictures. Team colours and the sprite helper live here.
 
@@ -426,18 +426,18 @@ All art is drawn by code, pixel by pixel, then cached as pictures. Team colours 
 
 | Name | Line | What it does |
 |---|---|---|
-| `cv` | 3542 | make a blank drawing canvas |
-| `sprite` | 3544 | draw a picture once with the pixel painter P, then reuse the cached copy |
-| `outlineCanvas` | 3555 | add the dark outline around a sprite |
-| `whiteOf` | 3569 | a white copy of a sprite (flash when hit) |
-| `disc` | 3576 | paint a filled pixel circle |
-| `planks` | 3578 | paint a wooden plank wall |
-| `roofGable` | 3580 | paint a sloped gable roof |
-| `posts` | 3588 | paint wooden stilts or posts |
+| `cv` | 3544 | make a blank drawing canvas |
+| `sprite` | 3546 | draw a picture once with the pixel painter P, then reuse the cached copy |
+| `outlineCanvas` | 3557 | add the dark outline around a sprite |
+| `whiteOf` | 3571 | a white copy of a sprite (flash when hit) |
+| `disc` | 3578 | paint a filled pixel circle |
+| `planks` | 3580 | paint a wooden plank wall |
+| `roofGable` | 3582 | paint a sloped gable roof |
+| `posts` | 3590 | paint wooden stilts or posts |
 
 ## ART 2 · People
 
-`src/js/art/02-people.js` · lines 3590 to 3802
+`src/js/art/02-people.js` · lines 3592 to 3804
 
 Villagers and soldiers: bodies, legs, weapons and the walk cycle.
 
@@ -449,19 +449,19 @@ Villagers and soldiers: bodies, legs, weapons and the walk cycle.
 
 | Name | Line | What it does |
 |---|---|---|
-| `drawUnit` | 3610 | paint a Melaka/Majapahit person: body, clothes, weapon and pose |
-| `unitAge` | 3738 | the team's age picks the look (AGEART, below); neutral and pre-age callers get the Kingdom Age roster |
-| `unitSprite` | 3740 | the picture for a unit, with its age look |
-| `civUnitSprite` | 3742 | the picture for a unit by civ (Ayutthaya has its own art) |
-| `deerSprite` | 3748 | deer picture |
-| `carcassSprite` | 3758 | hunted animal carcass picture |
-| `hull` | 3767 | hull with upswept bow and stern; x0..x1 is the deck length, y the deck line |
-| `tanja` | 3774 | tanja: slanted four-sided sail between two spars, the classic Nusantara rig |
-| `boatSprite` | 3782 | fishing boat picture |
+| `drawUnit` | 3612 | paint a Melaka/Majapahit person: body, clothes, weapon and pose |
+| `unitAge` | 3740 | the team's age picks the look (AGEART, below); neutral and pre-age callers get the Kingdom Age roster |
+| `unitSprite` | 3742 | the picture for a unit, with its age look |
+| `civUnitSprite` | 3744 | the picture for a unit by civ (Ayutthaya has its own art) |
+| `deerSprite` | 3750 | deer picture |
+| `carcassSprite` | 3760 | hunted animal carcass picture |
+| `hull` | 3769 | hull with upswept bow and stern; x0..x1 is the deck length, y the deck line |
+| `tanja` | 3776 | tanja: slanted four-sided sail between two spars, the classic Nusantara rig |
+| `boatSprite` | 3784 | fishing boat picture |
 
 ## ART 3 · Nature
 
-`src/js/art/03-nature.js` · lines 3803 to 3849
+`src/js/art/03-nature.js` · lines 3805 to 3851
 
 Trees, bushes, gold, fish and deer.
 
@@ -469,13 +469,13 @@ Trees, bushes, gold, fish and deer.
 
 | Name | Line | What it does |
 |---|---|---|
-| `treeSprite` | 3808 | ------------------------------ nature ------------------------------ |
-| `bushSprite` | 3834 | berry bush picture |
-| `goldSprite` | 3842 | gold deposit picture |
+| `treeSprite` | 3810 | ------------------------------ nature ------------------------------ |
+| `bushSprite` | 3836 | berry bush picture |
+| `goldSprite` | 3844 | gold deposit picture |
 
 ## ART 4 · Ships
 
-`src/js/art/04-ships.js` · lines 3850 to 4025
+`src/js/art/04-ships.js` · lines 3852 to 4027
 
 Every civ's ships, sails and hulls (NAVAL).
 
@@ -483,20 +483,20 @@ Every civ's ships, sails and hulls (NAVAL).
 
 | Name | Line | What it does |
 |---|---|---|
-| `hull` | 3870 | Hull with an upswept bow and stern. x0..x1 is the deck length, y the deck line. |
-| `tanja` | 3878 | Tanja sail: slanted four-sided sail between two spars, the classic Nusantara rig. |
-| `fan` | 3886 | Junk-style battened fan sail (the green sails of the great Jong). |
-| `sq` | 3894 | Square sail with a darker belly edge (European-influenced late ships). |
-| `mast` | 3896 | paint a ship mast |
-| `flag` | 3898 | paint a small flag |
-| `oars` | 3900 | paint a row of oars |
-| `crew` | 3906 | paint a crewman on deck |
-| `flames` | 3908 | paint flames |
-| `navalSprite` | 3922 | a ship picture by kind and civ |
+| `hull` | 3872 | Hull with an upswept bow and stern. x0..x1 is the deck length, y the deck line. |
+| `tanja` | 3880 | Tanja sail: slanted four-sided sail between two spars, the classic Nusantara rig. |
+| `fan` | 3888 | Junk-style battened fan sail (the green sails of the great Jong). |
+| `sq` | 3896 | Square sail with a darker belly edge (European-influenced late ships). |
+| `mast` | 3898 | paint a ship mast |
+| `flag` | 3900 | paint a small flag |
+| `oars` | 3902 | paint a row of oars |
+| `crew` | 3908 | paint a crewman on deck |
+| `flames` | 3910 | paint flames |
+| `navalSprite` | 3924 | a ship picture by kind and civ |
 
 ## ART 5 · Melaka and Majapahit buildings
 
-`src/js/art/05-melaka-majapahit-buildings.js` · lines 4026 to 4353
+`src/js/art/05-melaka-majapahit-buildings.js` · lines 4028 to 4355
 
 Town Centres, houses, barracks and other buildings for the first two civs (CIVB).
 
@@ -504,29 +504,29 @@ Town Centres, houses, barracks and other buildings for the first two civs (CIVB)
 
 | Name | Line | What it does |
 |---|---|---|
-| `weave` | 4040 | paint woven bamboo walls |
-| `sacks` | 4042 | paint grain sacks |
-| `crates` | 4044 | paint trade crates |
-| `banner` | 4046 | paint a Melaka banner |
-| `melakaBuilding` | 4049 | a Melaka building picture |
-| `neutralSite` | 4099 | Neutral map sites. Pangkalan can only be built on a landing next to a settlement. |
-| `brick` | 4127 | paint red brick courses |
-| `meru` | 4129 | meru: stacked black thatch tiers, each narrower than the one below |
-| `surya` | 4131 | sun of Majapahit (Surya Majapahit) emblem |
-| `mjBanner` | 4133 | paint a Majapahit banner |
-| `majapahitBuilding` | 4136 | a Majapahit building picture |
-| `ijukRoof` | 4193 | black ijuk gable roof with a thick dark edge |
-| `majapahitBase` | 4196 | Majapahit Town Centre and palace base |
-| `pier` | 4238 | pier() and rack() from buildings-mainland.js, used by the Majapahit port and barracks |
-| `rack` | 4240 | paint a drying rack |
-| `drawHealer` | 4250 | paint a healer (Tabib, Acaraki, Mo) |
-| `healerSprite` | 4297 | healer picture |
-| `herbBed` | 4305 | paint a herb bed |
-| `healerBuilding` | 4308 | healer building picture (Rumah Tabib, Patirthan) |
+| `weave` | 4042 | paint woven bamboo walls |
+| `sacks` | 4044 | paint grain sacks |
+| `crates` | 4046 | paint trade crates |
+| `banner` | 4048 | paint a Melaka banner |
+| `melakaBuilding` | 4051 | a Melaka building picture |
+| `neutralSite` | 4101 | Neutral map sites. Pangkalan can only be built on a landing next to a settlement. |
+| `brick` | 4129 | paint red brick courses |
+| `meru` | 4131 | meru: stacked black thatch tiers, each narrower than the one below |
+| `surya` | 4133 | sun of Majapahit (Surya Majapahit) emblem |
+| `mjBanner` | 4135 | paint a Majapahit banner |
+| `majapahitBuilding` | 4138 | a Majapahit building picture |
+| `ijukRoof` | 4195 | black ijuk gable roof with a thick dark edge |
+| `majapahitBase` | 4198 | Majapahit Town Centre and palace base |
+| `pier` | 4240 | pier() and rack() from buildings-mainland.js, used by the Majapahit port and barracks |
+| `rack` | 4242 | paint a drying rack |
+| `drawHealer` | 4252 | paint a healer (Tabib, Acaraki, Mo) |
+| `healerSprite` | 4299 | healer picture |
+| `herbBed` | 4307 | paint a herb bed |
+| `healerBuilding` | 4310 | healer building picture (Rumah Tabib, Patirthan) |
 
 ## ART 6 · Ayutthaya
 
-`src/js/art/06-ayutthaya.js` · lines 4354 to 5264
+`src/js/art/06-ayutthaya.js` · lines 4356 to 5266
 
 All Ayutthaya art: people, elephants, buildings and boats (AYART).
 
@@ -534,47 +534,47 @@ All Ayutthaya art: people, elephants, buildings and boats (AYART).
 
 | Name | Line | What it does |
 |---|---|---|
-| `ayUnit` | 4378 | an Ayutthaya unit picture |
-| `ayuPerson` | 4386 | paint an Ayutthaya person |
-| `ayuElephant` | 4504 | ---------- Chang Suek: war elephant, 32x32, facing right ---------- |
-| `ayuCannon` | 4575 | ---------- bronze cannon on a field carriage, 26x18, with a purple pennant ---------- |
-| `ayRoofTri` | 4615 | steep roof triangle seen from the gable end: tile courses, a coloured rim along both slopes |
-| `ayChofa` | 4623 | chofa: slender gold hook rising from the gable apex |
-| `ayHangHong` | 4625 | hang hong: small upturned gold curls at the lower ends of the gable boards |
-| `ayGable` | 4627 | Thai gable: tiled triangle, dark gable face framed by gold pan lom boards, chofa on top, hang hong at the foot |
-| `ayEave` | 4645 | eave skirt: a lower roof tier spreading out under a gable |
-| `ayWhite` | 4653 | white-washed brick: lime plaster with faint courses and weathering |
-| `ayLeaf` | 4659 | bai sema merlon: a leaf shape with a point on top |
-| `ayBanner` | 4664 | purple thong banner with a little white elephant |
-| `ayTeak` | 4670 | teak panel wall (fa pakon): framed panels |
-| `ayHouse` | 4676 | small Ruean Thai, used by the house and the raft house |
-| `ayBuilding` | 4696 | an Ayutthaya building picture |
-| `hull` | 4837 | Hull with an upswept bow and stern. x0..x1 is the deck length, y the deck line. |
-| `tanja` | 4845 | Tanja sail: slanted four-sided sail between two spars, the classic Nusantara rig. |
-| `fan` | 4853 | Junk-style battened fan sail (the green sails of the great Jong). |
-| `sq` | 4861 | Square sail with a darker belly edge (European-influenced late ships). |
-| `mast` | 4863 | paint a ship mast |
-| `flag` | 4865 | paint a small flag |
-| `oars` | 4867 | paint a row of oars |
-| `crew` | 4873 | paint a crewman on deck |
-| `flames` | 4875 | paint flames |
-| `navalSprite` | 4889 | a ship picture by kind and civ |
-| `junk` | 5008 | Battened junk sail: a tall rectangle with battens and a rounded top-front corner. |
-| `prow` | 5013 | Tall curving prow (Thai and Khmer barges). |
-| `eye` | 5015 | Painted bow eye, the mark of Vietnamese boats. |
-| `pavilion` | 5017 | Pavilion with a tiered pointed roof. |
-| `mainlandShip` | 5023 | a Khmer/Dai Viet ship picture (battle demos) |
-| `womanSprite` | 5142 | Phrai Ying: a village woman of Ayutthaya. Short hair (as European visitors noted of Siamese women), a sabai cloth across the chest, an ankle-length pha sin,... |
-| `aySpears` | 5180 | rack of spears with red tassels |
-| `ayShield` | 5182 | small purple round shield with a gold boss |
-| `ayBuildingX` | 5184 | Ayutthaya barracks, port, granary, teak store and farm pictures |
-| `unit` | 5252 | an Ayutthaya unit picture (falls back to the shared art) |
-| `building` | 5260 | Ayutthaya building picture (shared entry point) |
-| `ship` | 5262 | Ayutthaya ship picture (shared entry point) |
+| `ayUnit` | 4380 | an Ayutthaya unit picture |
+| `ayuPerson` | 4388 | paint an Ayutthaya person |
+| `ayuElephant` | 4506 | ---------- Chang Suek: war elephant, 32x32, facing right ---------- |
+| `ayuCannon` | 4577 | ---------- bronze cannon on a field carriage, 26x18, with a purple pennant ---------- |
+| `ayRoofTri` | 4617 | steep roof triangle seen from the gable end: tile courses, a coloured rim along both slopes |
+| `ayChofa` | 4625 | chofa: slender gold hook rising from the gable apex |
+| `ayHangHong` | 4627 | hang hong: small upturned gold curls at the lower ends of the gable boards |
+| `ayGable` | 4629 | Thai gable: tiled triangle, dark gable face framed by gold pan lom boards, chofa on top, hang hong at the foot |
+| `ayEave` | 4647 | eave skirt: a lower roof tier spreading out under a gable |
+| `ayWhite` | 4655 | white-washed brick: lime plaster with faint courses and weathering |
+| `ayLeaf` | 4661 | bai sema merlon: a leaf shape with a point on top |
+| `ayBanner` | 4666 | purple thong banner with a little white elephant |
+| `ayTeak` | 4672 | teak panel wall (fa pakon): framed panels |
+| `ayHouse` | 4678 | small Ruean Thai, used by the house and the raft house |
+| `ayBuilding` | 4698 | an Ayutthaya building picture |
+| `hull` | 4839 | Hull with an upswept bow and stern. x0..x1 is the deck length, y the deck line. |
+| `tanja` | 4847 | Tanja sail: slanted four-sided sail between two spars, the classic Nusantara rig. |
+| `fan` | 4855 | Junk-style battened fan sail (the green sails of the great Jong). |
+| `sq` | 4863 | Square sail with a darker belly edge (European-influenced late ships). |
+| `mast` | 4865 | paint a ship mast |
+| `flag` | 4867 | paint a small flag |
+| `oars` | 4869 | paint a row of oars |
+| `crew` | 4875 | paint a crewman on deck |
+| `flames` | 4877 | paint flames |
+| `navalSprite` | 4891 | a ship picture by kind and civ |
+| `junk` | 5010 | Battened junk sail: a tall rectangle with battens and a rounded top-front corner. |
+| `prow` | 5015 | Tall curving prow (Thai and Khmer barges). |
+| `eye` | 5017 | Painted bow eye, the mark of Vietnamese boats. |
+| `pavilion` | 5019 | Pavilion with a tiered pointed roof. |
+| `mainlandShip` | 5025 | a Khmer/Dai Viet ship picture (battle demos) |
+| `womanSprite` | 5144 | Phrai Ying: a village woman of Ayutthaya. Short hair (as European visitors noted of Siamese women), a sabai cloth across the chest, an ankle-length pha sin,... |
+| `aySpears` | 5182 | rack of spears with red tassels |
+| `ayShield` | 5184 | small purple round shield with a gold boss |
+| `ayBuildingX` | 5186 | Ayutthaya barracks, port, granary, teak store and farm pictures |
+| `unit` | 5254 | an Ayutthaya unit picture (falls back to the shared art) |
+| `building` | 5262 | Ayutthaya building picture (shared entry point) |
+| `ship` | 5264 | Ayutthaya ship picture (shared entry point) |
 
 ## ART 7 · Soldiers through the ages
 
-`src/js/art/07-age-looks.js` · lines 5265 to 5609
+`src/js/art/07-age-looks.js` · lines 5267 to 5611
 
 How soldiers' dress changes each age (AGEART), plus guns and armour (XU).
 
@@ -582,28 +582,28 @@ How soldiers' dress changes each age (AGEART), plus guns and armour (XU).
 
 | Name | Line | What it does |
 |---|---|---|
-| `hexRGB` | 5281 | Melaka age progression mockups. Runs in the game page after art.js (and heroes-art.js). melAge(kind, age, anim, f): keris / tombak / archer drawn with the... |
-| `recolor` | 5283 | swap colours on a finished picture |
-| `melAge` | 5291 | Melaka soldier picture for a given age |
-| `melGunner` | 5317 | Melaka gunner picture |
-| `melMeriam` | 5341 | Melaka bronze cannon picture |
-| `xuFlash` | 5371 | muzzle flash pointing right, x = first pixel past the muzzle, y = bore centre |
-| `xuSmoke` | 5374 | a few puffs drifting up from (x, y) |
-| `xUnit` | 5380 | extra unit pictures (guns, armour) |
-| `mpAge` | 5497 | ---------- Majapahit: the game's Majapahit drawing, a kere (mail coat) from age 2, a bronze helmet in age 3 ---------- |
-| `helmet` | 5516 | paint a bronze helmet |
-| `mpMusket` | 5521 | the Bedil Kraton (Golden Age): the bedil gunner in a kere with a gold belt |
-| `lightAge` | 5531 | ---------- light ranged units: levy cloth in age 1, a gold sash and band in age 4, never mail ---------- |
-| `canvasRecolor` | 5542 | copy a picture with colours swapped |
-| `ayAge` | 5550 | Ayutthaya soldier picture for a given age |
-| `unit` | 5569 | pick the right age look for any civ's soldier |
-| `shipSprite` | 5594 | the picture for a ship on the map |
-| `raftSprite` | 5596 | rakit api: a bamboo raft heaped with dry fronds and husks, already alight |
-| `shipAnchor` | 5608 | where a ship picture sits on its tile |
+| `hexRGB` | 5283 | Melaka age progression mockups. Runs in the game page after art.js (and heroes-art.js). melAge(kind, age, anim, f): keris / tombak / archer drawn with the... |
+| `recolor` | 5285 | swap colours on a finished picture |
+| `melAge` | 5293 | Melaka soldier picture for a given age |
+| `melGunner` | 5319 | Melaka gunner picture |
+| `melMeriam` | 5343 | Melaka bronze cannon picture |
+| `xuFlash` | 5373 | muzzle flash pointing right, x = first pixel past the muzzle, y = bore centre |
+| `xuSmoke` | 5376 | a few puffs drifting up from (x, y) |
+| `xUnit` | 5382 | extra unit pictures (guns, armour) |
+| `mpAge` | 5499 | ---------- Majapahit: the game's Majapahit drawing, a kere (mail coat) from age 2, a bronze helmet in age 3 ---------- |
+| `helmet` | 5518 | paint a bronze helmet |
+| `mpMusket` | 5523 | the Bedil Kraton (Golden Age): the bedil gunner in a kere with a gold belt |
+| `lightAge` | 5533 | ---------- light ranged units: levy cloth in age 1, a gold sash and band in age 4, never mail ---------- |
+| `canvasRecolor` | 5544 | copy a picture with colours swapped |
+| `ayAge` | 5552 | Ayutthaya soldier picture for a given age |
+| `unit` | 5571 | pick the right age look for any civ's soldier |
+| `shipSprite` | 5596 | the picture for a ship on the map |
+| `raftSprite` | 5598 | rakit api: a bamboo raft heaped with dry fronds and husks, already alight |
+| `shipAnchor` | 5610 | where a ship picture sits on its tile |
 
 ## ART 8 · Shared buildings and walls
 
-`src/js/art/08-shared-buildings.js` · lines 5610 to 5831
+`src/js/art/08-shared-buildings.js` · lines 5612 to 5833
 
 Walls, gates, farms, ports and other buildings every civ shares, and wall styles by age.
 
@@ -611,14 +611,14 @@ Walls, gates, farms, ports and other buildings every civ shares, and wall styles
 
 | Name | Line | What it does |
 |---|---|---|
-| `wallSprite` | 5618 | one wall tile. mask: 1 N, 2 E, 4 S, 8 W neighbours of the same side; open: a gate with friends close by. Palisade: sharpened logs. Melaka Kubu: planked... |
-| `sawahSprite` | 5744 | Sawah: stepped rice terraces with water between the rows, earth bunds and a dangau hut (lore/scenes/bld-extra.js, fitted to 3 tiles) |
-| `buildingSprite` | 5768 | the picture for a building |
-| `civBuildingSprite` | 5770 | the picture for a building by civ |
+| `wallSprite` | 5620 | one wall tile. mask: 1 N, 2 E, 4 S, 8 W neighbours of the same side; open: a gate with friends close by. Palisade: sharpened logs. Melaka Kubu: planked... |
+| `sawahSprite` | 5746 | Sawah: stepped rice terraces with water between the rows, earth bunds and a dangau hut (lore/scenes/bld-extra.js, fitted to 3 tiles) |
+| `buildingSprite` | 5770 | the picture for a building |
+| `civBuildingSprite` | 5772 | the picture for a building by civ |
 
 ## ART 9 · Icons
 
-`src/js/art/09-icons.js` · lines 5832 to 5875
+`src/js/art/09-icons.js` · lines 5834 to 5877
 
 Small pictures for buttons, and marks on the ground.
 
@@ -626,12 +626,12 @@ Small pictures for buttons, and marks on the ground.
 
 | Name | Line | What it does |
 |---|---|---|
-| `iconSprite` | 5837 | ------------------------------ icons & decals ------------------------------ |
-| `rubbleSprite` | 5866 | rubble left by a destroyed building |
+| `iconSprite` | 5839 | ------------------------------ icons & decals ------------------------------ |
+| `rubbleSprite` | 5868 | rubble left by a destroyed building |
 
 ## ART 10 · Ground
 
-`src/js/art/10-terrain.js` · lines 5876 to 5967
+`src/js/art/10-terrain.js` · lines 5878 to 5969
 
 Grass, sand, water and cliffs (PAL is the ground palette).
 
@@ -643,12 +643,12 @@ Grass, sand, water and cliffs (PAL is the ground palette).
 
 | Name | Line | What it does |
 |---|---|---|
-| `buildTerrain` | 5889 | paint the whole ground map once at the start |
-| `buildMiniBase` | 5960 | paint the minimap ground |
+| `buildTerrain` | 5891 | paint the whole ground map once at the start |
+| `buildMiniBase` | 5962 | paint the minimap ground |
 
 ## SCREEN 1 · Screen, camera, fog
 
-`src/js/ui/01-screen-camera-fog.js` · lines 5968 to 6088
+`src/js/ui/01-screen-camera-fog.js` · lines 5970 to 6090
 
 Everything the player sees and touches starts here: the canvas, the camera, the fog of war and the build list.
 
@@ -663,28 +663,28 @@ Everything the player sees and touches starts here: the canvas, the camera, the 
 
 | Name | Line | What it does |
 |---|---|---|
-| `clamp` | 6002 | ---------------- helpers ---------------- |
-| `s2w` | 6004 | screen point to map point |
-| `w2s` | 6006 | map point to screen point |
-| `fmtTime` | 6008 | seconds as m:ss |
-| `dataURL` | 6011 | picture as an image link (cached) |
-| `fitIcon` | 6016 | shrink a sprite into an icon |
-| `unitIcon` | 6025 | button icon for a unit |
-| `bldIcon` | 6027 | button icon for a building |
-| `resIcon` | 6033 | icon for food, wood or gold |
-| `nodeIcon` | 6035 | icon for a resource on the map |
-| `toast` | 6040 | pop-up message on screen |
-| `resize` | 6048 | ---------------- view and camera ---------------- |
-| `clampCam` | 6056 | the camera may run a little past each edge, so the corners can be brought out from under the HUD |
-| `setZoom` | 6062 | zoom the camera, kept between 0.38 (far) and 2.6 (close) |
-| `centerOn` | 6069 | move the camera to a tile |
-| `inView` | 6071 | is this on screen? |
-| `initFog` | 6074 | ---------------- fog ---------------- |
-| `refreshFog` | 6079 | repaint the fog layer |
+| `clamp` | 6004 | ---------------- helpers ---------------- |
+| `s2w` | 6006 | screen point to map point |
+| `w2s` | 6008 | map point to screen point |
+| `fmtTime` | 6010 | seconds as m:ss |
+| `dataURL` | 6013 | picture as an image link (cached) |
+| `fitIcon` | 6018 | shrink a sprite into an icon |
+| `unitIcon` | 6027 | button icon for a unit |
+| `bldIcon` | 6029 | button icon for a building |
+| `resIcon` | 6035 | icon for food, wood or gold |
+| `nodeIcon` | 6037 | icon for a resource on the map |
+| `toast` | 6042 | pop-up message on screen |
+| `resize` | 6050 | ---------------- view and camera ---------------- |
+| `clampCam` | 6058 | the camera may run a little past each edge, so the corners can be brought out from under the HUD |
+| `setZoom` | 6064 | zoom the camera, kept between 0.38 (far) and 2.6 (close) |
+| `centerOn` | 6071 | move the camera to a tile |
+| `inView` | 6073 | is this on screen? |
+| `initFog` | 6076 | ---------------- fog ---------------- |
+| `refreshFog` | 6081 | repaint the fog layer |
 
 ## SCREEN 2 · Drawing the battlefield
 
-`src/js/ui/02-drawing.js` · lines 6089 to 6589
+`src/js/ui/02-drawing.js` · lines 6091 to 6591
 
 Draws ground, buildings, units, health bars, fire, arrows and the minimap every frame, sorted so nearer things cover farther ones.
 
@@ -692,38 +692,38 @@ Draws ground, buildings, units, health bars, fire, arrows and the minimap every 
 
 | Name | Line | What it does |
 |---|---|---|
-| `ell` | 6095 | ---------------- drawing ---------------- |
-| `shadow` | 6097 | soft shadow under a unit |
-| `hpBar` | 6099 | health bar |
-| `isSel` | 6104 | is this selected? |
-| `toolFor` | 6107 | which tool a villager holds for its job |
-| `paintUnit` | 6114 | draw one unit |
-| `torchFor` | 6162 | foot soldiers burn buildings with an obor (torch) rather than hacking at them with their weapons (lore/siege.md) |
-| `paintTorch` | 6168 | draw the obor torch pose |
-| `paintNode` | 6185 | draw a resource |
-| `buildWallGrid` | 6209 | map of where wall pieces are |
-| `wallMask` | 6215 | which neighbours a wall piece joins |
-| `raftSide` | 6222 | which way a raft house leans to the water |
-| `paintRaftHouse` | 6229 | draw a raft house |
-| `paintFisher` | 6256 | draw the woman fishing from a raft house |
-| `paintBuilding` | 6269 | draw one building with fire, flags and bars |
-| `paintFx` | 6299 | draw effects (corpses, sparks) |
-| `paintTop` | 6317 | draw top-layer effects (gun flashes) |
-| `drawArrow` | 6361 | draw arrows and bullets in flight |
-| `jobTarget` | 6390 | where a unit is headed for its job (gather / build / hunt target), if anywhere |
-| `targetRing` | 6396 | ring around a target |
-| `paintJobs` | 6402 | dashed trail from selected workers to their job |
-| `paintMarkers` | 6417 | tap markers on the ground |
-| `paintPlacement` | 6436 | the building ghost while placing |
-| `paintLinePlacement` | 6456 | a wall line: every tile green (new), grey (already walled) or red (blocked), with the count and cost by its end |
-| `placeButtons` | 6480 | touch placement: a ✓ (build) and ✗ (cancel) button under the ghost; their screen spots are kept for hit tests |
-| `paintPlaceButtons` | 6487 | the Place/Cancel buttons on the ghost |
-| `render` | 6499 | draw the whole frame |
-| `drawMini` | 6565 | draw the minimap |
+| `ell` | 6097 | ---------------- drawing ---------------- |
+| `shadow` | 6099 | soft shadow under a unit |
+| `hpBar` | 6101 | health bar |
+| `isSel` | 6106 | is this selected? |
+| `toolFor` | 6109 | which tool a villager holds for its job |
+| `paintUnit` | 6116 | draw one unit |
+| `torchFor` | 6164 | foot soldiers burn buildings with an obor (torch) rather than hacking at them with their weapons (lore/siege.md) |
+| `paintTorch` | 6170 | draw the obor torch pose |
+| `paintNode` | 6187 | draw a resource |
+| `buildWallGrid` | 6211 | map of where wall pieces are |
+| `wallMask` | 6217 | which neighbours a wall piece joins |
+| `raftSide` | 6224 | which way a raft house leans to the water |
+| `paintRaftHouse` | 6231 | draw a raft house |
+| `paintFisher` | 6258 | draw the woman fishing from a raft house |
+| `paintBuilding` | 6271 | draw one building with fire, flags and bars |
+| `paintFx` | 6301 | draw effects (corpses, sparks) |
+| `paintTop` | 6319 | draw top-layer effects (gun flashes) |
+| `drawArrow` | 6363 | draw arrows and bullets in flight |
+| `jobTarget` | 6392 | where a unit is headed for its job (gather / build / hunt target), if anywhere |
+| `targetRing` | 6398 | ring around a target |
+| `paintJobs` | 6404 | dashed trail from selected workers to their job |
+| `paintMarkers` | 6419 | tap markers on the ground |
+| `paintPlacement` | 6438 | the building ghost while placing |
+| `paintLinePlacement` | 6458 | a wall line: every tile green (new), grey (already walled) or red (blocked), with the count and cost by its end |
+| `placeButtons` | 6482 | touch placement: a ✓ (build) and ✗ (cancel) button under the ghost; their screen spots are kept for hit tests |
+| `paintPlaceButtons` | 6489 | the Place/Cancel buttons on the ghost |
+| `render` | 6501 | draw the whole frame |
+| `drawMini` | 6567 | draw the minimap |
 
 ## SCREEN 3 · Selecting and giving orders
 
-`src/js/ui/03-selecting.js` · lines 6590 to 6793
+`src/js/ui/03-selecting.js` · lines 6592 to 6795
 
 Turns taps into selections and orders (tap a unit, box select, double tap for all of a kind).
 
@@ -731,31 +731,31 @@ Turns taps into selections and orders (tap a unit, box select, double tap for al
 
 | Name | Line | What it does |
 |---|---|---|
-| `selUnits` | 6595 | ---------------- selection and orders ---------------- |
-| `select` | 6597 | change the selection |
-| `addMarker` | 6599 | show where you tapped |
-| `issue` | 6601 | give the selected units an order at a spot |
-| `canRally` | 6617 | can this building have a rally point? |
-| `setRallyFor` | 6619 | set a rally point from a tap |
-| `contextCommand` | 6625 | the right order for what you tapped (gather, attack, repair...) |
-| `selectSameKind` | 6631 | select all units of this kind on screen |
-| `placeAt` | 6636 | move the building ghost |
-| `nearestSite` | 6642 | nearest free village landing (trading post) |
-| `tryPlace` | 6651 | place the building if the spot is OK |
-| `startPlace` | 6668 | start placing a building |
-| `nearWallPiece` | 6694 | nearest wall piece (for gates) |
-| `findSpot` | 6700 | a good free spot for a building |
-| `clearRallyTap` | 6711 | cancel a pending rally tap |
-| `handleTap` | 6713 | what one tap does |
-| `boxSelect` | 6763 | select everything inside a dragged box |
-| `idleVillagers` | 6774 | list idle villagers |
-| `cycleIdle` | 6777 | jump to the next idle villager |
-| `selectArmy` | 6782 | select all soldiers |
-| `selectNavy` | 6788 | every warship (fishing boats and trade ships keep working) |
+| `selUnits` | 6597 | ---------------- selection and orders ---------------- |
+| `select` | 6599 | change the selection |
+| `addMarker` | 6601 | show where you tapped |
+| `issue` | 6603 | give the selected units an order at a spot |
+| `canRally` | 6619 | can this building have a rally point? |
+| `setRallyFor` | 6621 | set a rally point from a tap |
+| `contextCommand` | 6627 | the right order for what you tapped (gather, attack, repair...) |
+| `selectSameKind` | 6633 | select all units of this kind on screen |
+| `placeAt` | 6638 | move the building ghost |
+| `nearestSite` | 6644 | nearest free village landing (trading post) |
+| `tryPlace` | 6653 | place the building if the spot is OK |
+| `startPlace` | 6670 | start placing a building |
+| `nearWallPiece` | 6696 | nearest wall piece (for gates) |
+| `findSpot` | 6702 | a good free spot for a building |
+| `clearRallyTap` | 6713 | cancel a pending rally tap |
+| `handleTap` | 6715 | what one tap does |
+| `boxSelect` | 6765 | select everything inside a dragged box |
+| `idleVillagers` | 6776 | list idle villagers |
+| `cycleIdle` | 6779 | jump to the next idle villager |
+| `selectArmy` | 6784 | select all soldiers |
+| `selectNavy` | 6790 | every warship (fishing boats and trade ships keep working) |
 
 ## SCREEN 4 · Touch, mouse and keys
 
-`src/js/ui/04-touch-mouse-keys.js` · lines 6794 to 6924
+`src/js/ui/04-touch-mouse-keys.js` · lines 6796 to 6926
 
 Finger drag to scroll, pinch to zoom, hold-drag to box select, mouse wheel, keyboard keys.
 
@@ -767,13 +767,13 @@ Finger drag to scroll, pinch to zoom, hold-drag to box select, mouse wheel, keyb
 
 | Name | Line | What it does |
 |---|---|---|
-| `pos` | 6801 | ---------------- pointer input ---------------- |
-| `endPointer` | 6866 | finger or mouse lifted: tap, drag or box |
-| `miniGo` | 6890 | tap the minimap to move the camera |
+| `pos` | 6803 | ---------------- pointer input ---------------- |
+| `endPointer` | 6868 | finger or mouse lifted: tap, drag or box |
+| `miniGo` | 6892 | tap the minimap to move the camera |
 
 ## SCREEN 5 · Action panel
 
-`src/js/ui/05-action-panel.js` · lines 6925 to 7162
+`src/js/ui/05-action-panel.js` · lines 6927 to 7164
 
 The panel at the bottom: build tabs, train buttons, stance, bell, repair, demolish.
 
@@ -785,25 +785,25 @@ The panel at the bottom: build tabs, train buttons, stance, bell, repair, demoli
 
 | Name | Line | What it does |
 |---|---|---|
-| `costHTML` | 6934 | cost shown with icons |
-| `costTitle` | 6939 | cost as text |
-| `cmdBtn` | 6941 | make one panel button |
-| `lockBtn` | 6945 | a button for something a later age brings: greyed out, tapping it says which age |
-| `ageBtn` | 6950 | the Town Centre's age-up button: the next age and its cost, or the work under way (tap to call it off) |
-| `describeOrder` | 6957 | what a unit is doing, as text |
-| `bldNote` | 6980 | help line for a selected building |
-| `pName` | 6994 | name line in the panel |
-| `buildPanel` | 6996 | build the bottom panel for the selection |
-| `structKey` | 7088 | panel layout key (rebuild only when it changes) |
-| `updatePanel` | 7095 | refresh numbers on the panel |
-| `stanceOfSel` | 7111 | stance of the selected soldiers |
-| `cycleStance` | 7113 | Stance button |
-| `cycleFormation` | 7121 | Formation button |
-| `stopSel` | 7123 | Stop button |
+| `costHTML` | 6936 | cost shown with icons |
+| `costTitle` | 6941 | cost as text |
+| `cmdBtn` | 6943 | make one panel button |
+| `lockBtn` | 6947 | a button for something a later age brings: greyed out, tapping it says which age |
+| `ageBtn` | 6952 | the Town Centre's age-up button: the next age and its cost, or the work under way (tap to call it off) |
+| `describeOrder` | 6959 | what a unit is doing, as text |
+| `bldNote` | 6982 | help line for a selected building |
+| `pName` | 6996 | name line in the panel |
+| `buildPanel` | 6998 | build the bottom panel for the selection |
+| `structKey` | 7090 | panel layout key (rebuild only when it changes) |
+| `updatePanel` | 7097 | refresh numbers on the panel |
+| `stanceOfSel` | 7113 | stance of the selected soldiers |
+| `cycleStance` | 7115 | Stance button |
+| `cycleFormation` | 7123 | Formation button |
+| `stopSel` | 7125 | Stop button |
 
 ## SCREEN 6 · Top bar, game flow and saves
 
-`src/js/ui/06-hud-saves.js` · lines 7163 to 7299
+`src/js/ui/06-hud-saves.js` · lines 7165 to 7301
 
 Resource bar, messages, pause, win/lose screens, autosave and the 3 save slots.
 
@@ -815,33 +815,33 @@ Resource bar, messages, pause, win/lose screens, autosave and the 3 save slots.
 
 | Name | Line | What it does |
 |---|---|---|
-| `hintText` | 7172 | the hint line at the top |
-| `updateHud` | 7181 | refresh the top bar |
-| `showOv` | 7198 | ---------------- game flow ---------------- |
-| `startGame` | 7203 | start a skirmish |
-| `enterGame` | 7212 | shared by a new game and a resumed one: rebuild the view state around G |
-| `syncSpeedButtons` | 7220 | show which game speed is on |
-| `lsGet` | 7225 | storage can be missing (private windows, previews): the game still runs, it just can't resume |
-| `lsSet` | 7227 | save to the phone's storage |
-| `lsDel` | 7229 | delete from the phone's storage |
-| `saveSettings` | 7233 | save settings |
-| `slotMetas` | 7240 | what is in the 3 save slots |
-| `slotPick` | 7242 | which slot a new game uses |
-| `slotWrite` | 7244 | write a save slot |
-| `slotRead` | 7246 | read a save slot |
-| `slotDel` | 7248 | delete a save slot |
-| `slotNewest` | 7250 | most recent save |
-| `slotLine` | 7252 | save slot label text |
-| `saveGame` | 7256 | save the current game |
-| `openSlot` | 7263 | a mission save opens its own page, which loads it |
-| `continueGame` | 7270 | load a saved game |
-| `quitToMenu` | 7279 | save and go to the menu |
-| `discardGame` | 7281 | leave without keeping anything from this game: every slot it wrote goes back to what it held before |
-| `confirmBox` | 7289 | a yes/no box over whatever is on screen |
+| `hintText` | 7174 | the hint line at the top |
+| `updateHud` | 7183 | refresh the top bar |
+| `showOv` | 7200 | ---------------- game flow ---------------- |
+| `startGame` | 7205 | start a skirmish |
+| `enterGame` | 7214 | shared by a new game and a resumed one: rebuild the view state around G |
+| `syncSpeedButtons` | 7222 | show which game speed is on |
+| `lsGet` | 7227 | storage can be missing (private windows, previews): the game still runs, it just can't resume |
+| `lsSet` | 7229 | save to the phone's storage |
+| `lsDel` | 7231 | delete from the phone's storage |
+| `saveSettings` | 7235 | save settings |
+| `slotMetas` | 7242 | what is in the 3 save slots |
+| `slotPick` | 7244 | which slot a new game uses |
+| `slotWrite` | 7246 | write a save slot |
+| `slotRead` | 7248 | read a save slot |
+| `slotDel` | 7250 | delete a save slot |
+| `slotNewest` | 7252 | most recent save |
+| `slotLine` | 7254 | save slot label text |
+| `saveGame` | 7258 | save the current game |
+| `openSlot` | 7265 | a mission save opens its own page, which loads it |
+| `continueGame` | 7272 | load a saved game |
+| `quitToMenu` | 7281 | save and go to the menu |
+| `discardGame` | 7283 | leave without keeping anything from this game: every slot it wrote goes back to what it held before |
+| `confirmBox` | 7291 | a yes/no box over whatever is on screen |
 
 ## SCREEN 7 · Menus and encyclopedia
 
-`src/js/ui/07-menus-encyclopedia.js` · lines 7300 to 7718
+`src/js/ui/07-menus-encyclopedia.js` · lines 7302 to 7720
 
 Home screen, Skirmish setup, Campaign and Battles lists, mission briefings, Encyclopedia text, Settings.
 
@@ -855,31 +855,31 @@ Home screen, Skirmish setup, Campaign and Battles lists, mission briefings, Ency
 
 | Name | Line | What it does |
 |---|---|---|
-| `showMenu` | 7316 | show a menu screen |
-| `fitMenuText` | 7330 |  |
-| `delAsk` | 7348 | two-tap Delete on the home screen |
-| `refreshHome` | 7354 | update the home screen |
-| `renderSlots` | 7363 | Load game screen |
-| `setVerNote` | 7371 | version, updates and exit (the installed app has no browser bar to reload or close it) |
-| `syncInstall` | 7377 |  |
-| `installApp` | 7384 |  |
-| `checkForUpdate` | 7386 | Settings > Check for updates |
-| `showUpdateReady` | 7400 | bar saying a new version is ready |
-| `exitApp` | 7408 | Exit button |
-| `toastMenu` | 7414 | pop-up message on the menu |
-| `syncMenuSegs` | 7419 | highlight the chosen Skirmish options |
-| `portraitImg` | 7582 | hero portrait picture |
-| `renderCampaign` | 7584 | Campaign screen |
-| `showBrief` | 7599 | mission briefing screen |
-| `renderHeroes` | 7613 | Encyclopedia heroes tab |
-| `paintMenuArt` | 7626 | menu background art |
-| `renderEncy` | 7633 | Encyclopedia screen |
-| `renderEncyList` | 7638 | Encyclopedia list for the chosen tab |
-| `togglePause` | 7714 | pause or resume |
+| `showMenu` | 7318 | show a menu screen |
+| `fitMenuText` | 7332 |  |
+| `delAsk` | 7350 | two-tap Delete on the home screen |
+| `refreshHome` | 7356 | update the home screen |
+| `renderSlots` | 7365 | Load game screen |
+| `setVerNote` | 7373 | version, updates and exit (the installed app has no browser bar to reload or close it) |
+| `syncInstall` | 7379 |  |
+| `installApp` | 7386 |  |
+| `checkForUpdate` | 7388 | Settings > Check for updates |
+| `showUpdateReady` | 7402 | bar saying a new version is ready |
+| `exitApp` | 7410 | Exit button |
+| `toastMenu` | 7416 | pop-up message on the menu |
+| `syncMenuSegs` | 7421 | highlight the chosen Skirmish options |
+| `portraitImg` | 7584 | hero portrait picture |
+| `renderCampaign` | 7586 | Campaign screen |
+| `showBrief` | 7601 | mission briefing screen |
+| `renderHeroes` | 7615 | Encyclopedia heroes tab |
+| `paintMenuArt` | 7628 | menu background art |
+| `renderEncy` | 7635 | Encyclopedia screen |
+| `renderEncyList` | 7640 | Encyclopedia list for the chosen tab |
+| `togglePause` | 7716 | pause or resume |
 
 ## SCREEN 8 · Sound
 
-`src/js/ui/08-sound.js` · lines 7719 to 7975
+`src/js/ui/08-sound.js` · lines 7721 to 7977
 
 All sounds and music are made by code (SFX).
 
@@ -891,21 +891,21 @@ All sounds and music are made by code (SFX).
 
 | Name | Line | What it does |
 |---|---|---|
-| `unlock` | 7732 | start the sound system after the first tap (phones need a tap first) |
-| `note` | 7746 | play one music note |
-| `noiseAt` | 7757 | drum and splash noise |
-| `play` | 7803 | play a named sound effect |
-| `schedule` | 7827 | keep the music playing ahead of time |
-| `menuTheme` | 7856 | the menus: the asli melody slowed right down on a soft triangle, a gambus pluck under it, the sea washing in every two bars and a gong every four |
-| `setMood` | 7871 | switch music between calm and battle |
-| `apply` | 7873 | fade to the new music mood |
-| `sfxForMsg` | 7878 | which sound goes with which game message |
-| `sfxTick` | 7933 | play sounds for what happened this frame |
-| `endGame` | 7945 | game over: show the result |
+| `unlock` | 7734 | start the sound system after the first tap (phones need a tap first) |
+| `note` | 7748 | play one music note |
+| `noiseAt` | 7759 | drum and splash noise |
+| `play` | 7805 | play a named sound effect |
+| `schedule` | 7829 | keep the music playing ahead of time |
+| `menuTheme` | 7858 | the menus: the asli melody slowed right down on a soft triangle, a gambus pluck under it, the sea washing in every two bars and a gong every four |
+| `setMood` | 7873 | switch music between calm and battle |
+| `apply` | 7875 | fade to the new music mood |
+| `sfxForMsg` | 7880 | which sound goes with which game message |
+| `sfxTick` | 7935 | play sounds for what happened this frame |
+| `endGame` | 7947 | game over: show the result |
 
 ## SCREEN 9 · Main loop
 
-`src/js/ui/09-main-loop.js` · lines 7976 to 8016
+`src/js/ui/09-main-loop.js` · lines 7978 to 8018
 
 Starts the game and keeps it ticking: 30 rule steps a second, drawing every frame.
 
@@ -913,11 +913,11 @@ Starts the game and keeps it ticking: 30 rule steps a second, drawing every fram
 
 | Name | Line | What it does |
 |---|---|---|
-| `frame` | 7981 | ---------------- main loop ---------------- |
+| `frame` | 7983 | ---------------- main loop ---------------- |
 
 ## EXTRA 1 · Calm map look and new maps
 
-`src/js/extras/01-maps.js` · lines 8017 to 8545
+`src/js/extras/01-maps.js` · lines 8019 to 8547
 
 Add-on: the quieter ground painting and the newer skirmish maps (Highlands, Deep Jungle, Mangrove Delta...).
 
@@ -929,23 +929,23 @@ Add-on: the quieter ground painting and the newer skirmish maps (Highlands, Deep
 
 | Name | Line | What it does |
 |---|---|---|
-| `paint` | 8052 | paint the calm ground look |
-| `tree` | 8099 | paint a regional tree (palm, broadleaf...) |
-| `plant` | 8119 | biome plants, same palette and outline as the game's trees |
-| `wildSprite` | 8203 | ---------- sprites (game pixel style: 2x bake, auto outline) ---------- |
-| `foodSprite` | 8221 | durian and wild banana pictures |
-| `treeFor` | 8233 | which tree type grows at a spot |
-| `fields` | 8243 | ---------- the three maps: terrain fields worked out from the seed only ---------- |
-| `lookOf` | 8260 | which ground look a map uses |
-| `clearStarts` | 8276 | clear space around the start bases |
-| `linkStarts` | 8281 | make sure both bases can reach each other |
-| `genHighlands` | 8290 | make the Highlands map |
-| `genJungle` | 8317 | make the Deep Jungle map |
-| `genDelta` | 8333 | make the Mangrove Delta map |
+| `paint` | 8054 | paint the calm ground look |
+| `tree` | 8101 | paint a regional tree (palm, broadleaf...) |
+| `plant` | 8121 | biome plants, same palette and outline as the game's trees |
+| `wildSprite` | 8205 | ---------- sprites (game pixel style: 2x bake, auto outline) ---------- |
+| `foodSprite` | 8223 | durian and wild banana pictures |
+| `treeFor` | 8235 | which tree type grows at a spot |
+| `fields` | 8245 | ---------- the three maps: terrain fields worked out from the seed only ---------- |
+| `lookOf` | 8262 | which ground look a map uses |
+| `clearStarts` | 8278 | clear space around the start bases |
+| `linkStarts` | 8283 | make sure both bases can reach each other |
+| `genHighlands` | 8292 | make the Highlands map |
+| `genJungle` | 8319 | make the Deep Jungle map |
+| `genDelta` | 8335 | make the Mangrove Delta map |
 
 ## EXTRA 2 · Animals and kerbau
 
-`src/js/extras/02-animals-kerbau.js` · lines 8546 to 9036
+`src/js/extras/02-animals-kerbau.js` · lines 8548 to 9038
 
 Add-on: fruit groves, hunt animals (kancil, boar, seladang) and kerbau herding, fattening and ploughing.
 
@@ -959,21 +959,21 @@ Add-on: fruit groves, hunt animals (kancil, boar, seladang) and kerbau herding, 
 
 | Name | Line | What it does |
 |---|---|---|
-| `bananaSprite` | 8574 | ---------- art ---------- |
-| `berryArt` | 8591 | banana grove or mango tree picture |
-| `kerbauSprite` | 8594 | kerbau picture: standing, grazing (head down) or ploughing (yoke and plough) |
-| `haySprite` | 8638 | hay pile at the granary |
-| `syahbandarSprite` | 8644 | Syahbandar Port (Melaka, Kingdom Age on): the lore hall, same size and footing as the port |
-| `homeFor` | 8686 | where an owned kerbau should stand (granary, Town Centre or farm) |
-| `sendHome` | 8699 | walk a kerbau to its spot |
-| `kbSide` | 8763 | the quietest side of a building for kerbau spots |
-| `slotIndex` | 8780 | which standing spot a kerbau gets (by arrival time) |
-| `slotPoint` | 8790 | map position of a standing spot |
-| `kbTick` | 8805 | kerbau each tick: claim, fatten, plough, follow |
+| `bananaSprite` | 8576 | ---------- art ---------- |
+| `berryArt` | 8593 | banana grove or mango tree picture |
+| `kerbauSprite` | 8596 | kerbau picture: standing, grazing (head down) or ploughing (yoke and plough) |
+| `haySprite` | 8640 | hay pile at the granary |
+| `syahbandarSprite` | 8646 | Syahbandar Port (Melaka, Kingdom Age on): the lore hall, same size and footing as the port |
+| `homeFor` | 8688 | where an owned kerbau should stand (granary, Town Centre or farm) |
+| `sendHome` | 8701 | walk a kerbau to its spot |
+| `kbSide` | 8765 | the quietest side of a building for kerbau spots |
+| `slotIndex` | 8782 | which standing spot a kerbau gets (by arrival time) |
+| `slotPoint` | 8792 | map position of a standing spot |
+| `kbTick` | 8807 | kerbau each tick: claim, fatten, plough, follow |
 
 ## EXTRA 3 · Smarter AI
 
-`src/js/extras/03-ai-plus.js` · lines 9037 to 9084
+`src/js/extras/03-ai-plus.js` · lines 9039 to 9086
 
 Add-on: the computer runs trade ships, claims wild kerbau, and Melaka's AI ploughs with them.
 
@@ -986,11 +986,11 @@ Add-on: the computer runs trade ships, claims wild kerbau, and Melaka's AI ploug
 
 | Name | Line | What it does |
 |---|---|---|
-| `aiPlus` | 9054 | the AI's extra jobs: trade ships, claim kerbau, plough |
+| `aiPlus` | 9056 | the AI's extra jobs: trade ships, claim kerbau, plough |
 
 ## EXTRA 4 · Groups, facing and taps
 
-`src/js/extras/04-groups-facing-taps.js` · lines 9085 to 9335
+`src/js/extras/04-groups-facing-taps.js` · lines 9087 to 9337
 
 group tabs 1-4 and Make group, the Face button, soldiers facing their move direction, one-tap orders with two-finger deselect (or double-tap orders).
 
@@ -1002,31 +1002,31 @@ group tabs 1-4 and Make group, the Face button, soldiers facing their move direc
 
 | Name | Line | What it does |
 |---|---|---|
-| `aimable` | 9107 |  |
-| `startAim` | 9112 |  |
-| `setTapMode` | 9126 |  |
-| `twoFingerTap` | 9127 |  |
-| `faceSoldiers` | 9153 | the Face button: press where the soldiers should stand, drag to face, let go |
-| `toggleFace` | 9154 |  |
-| `faceAim` | 9159 |  |
-| `faceIcon` | 9168 | pixel icon: a turning arrow around the spot where the soldiers stand |
-| `aimMove` | 9201 |  |
-| `aimDir` | 9202 |  |
-| `aimEnd` | 9203 |  |
-| `paintAim` | 9215 |  |
-| `groupUnits` | 9247 |  |
-| `soldiersSel` | 9248 |  |
-| `grpPanelButtons` | 9249 |  |
-| `saveGroup` | 9258 |  |
-| `makeGroup` | 9265 |  |
-| `pickGroup` | 9270 |  |
-| `updateGroupBar` | 9293 |  |
-| `closeGrpMenu` | 9307 |  |
-| `openGrpMenu` | 9308 |  |
+| `aimable` | 9109 |  |
+| `startAim` | 9114 |  |
+| `setTapMode` | 9128 |  |
+| `twoFingerTap` | 9129 |  |
+| `faceSoldiers` | 9155 | the Face button: press where the soldiers should stand, drag to face, let go |
+| `toggleFace` | 9156 |  |
+| `faceAim` | 9161 |  |
+| `faceIcon` | 9170 | pixel icon: a turning arrow around the spot where the soldiers stand |
+| `aimMove` | 9203 |  |
+| `aimDir` | 9204 |  |
+| `aimEnd` | 9205 |  |
+| `paintAim` | 9217 |  |
+| `groupUnits` | 9249 |  |
+| `soldiersSel` | 9250 |  |
+| `grpPanelButtons` | 9251 |  |
+| `saveGroup` | 9260 |  |
+| `makeGroup` | 9267 |  |
+| `pickGroup` | 9272 |  |
+| `updateGroupBar` | 9295 |  |
+| `closeGrpMenu` | 9309 |  |
+| `openGrpMenu` | 9310 |  |
 
 ## EXTRA 5 · Compact screen
 
-`src/js/extras/05-compact-hud.js` · lines 9336 to 9461
+`src/js/extras/05-compact-hud.js` · lines 9338 to 9463
 
 a bigger play area: no hint strip (small clock, tips pop up then fade), slim one-row panel, icon-only command buttons, smaller foldable minimap.
 
@@ -1038,13 +1038,13 @@ a bigger play area: no hint strip (small clock, tips pop up then fade), slim one
 
 | Name | Line | What it does |
 |---|---|---|
-| `nameOf` | 9409 |  |
-| `boot` | 9423 |  |
-| `compactRest` | 9446 | the parts every page gets: the minimap fold button and group tabs that appear once a group exists |
+| `nameOf` | 9411 |  |
+| `boot` | 9425 |  |
+| `compactRest` | 9448 | the parts every page gets: the minimap fold button and group tabs that appear once a group exists |
 
 ## EXTRA 6 · Base footprints, wading, wet ports, house drop-off
 
-`src/js/extras/06-footprint-wading.js` · lines 9462 to 9511
+`src/js/extras/06-footprint-wading.js` · lines 9464 to 9513
 
 buildings stand on their base only (the roof hangs over the tiles behind), land units wade through shallow water in Skirmish, a Port's deck may sit on shallow water, Ayutthaya paddy farmers drop rice at their paired house, and the panel button tidy-ups (centred icons, red Demolish, one-row queue).
 
@@ -1058,11 +1058,11 @@ buildings stand on their base only (the roof hangs over the tiles behind), land 
 
 | Name | Line | What it does |
 |---|---|---|
-| `wadeOn` | 9479 |  |
+| `wadeOn` | 9481 |  |
 
 ## EXTRA 7 · Fire Arrows research
 
-`src/js/extras/07-fire-arrows.js` · lines 9512 to 9578
+`src/js/extras/07-fire-arrows.js` · lines 9514 to 9580
 
 Panah Api (lore/siege.md): from Age 2 the Barracks can research Fire Arrows once. Archers then do extra damage to buildings and set them alight more often. Torches on melee hits stay automatic.
 
@@ -1076,11 +1076,11 @@ Panah Api (lore/siege.md): from Age 2 the Barracks can research Fire Arrows once
 
 | Name | Line | What it does |
 |---|---|---|
-| `fireArrowBtn` | 9572 | the Barracks button: research, progress, or done |
+| `fireArrowBtn` | 9574 | the Barracks button: research, progress, or done |
 
 ## EXTRA 8 · Khmer
 
-`src/js/extras/08-khmer.js` · lines 9579 to 11916
+`src/js/extras/08-khmer.js` · lines 9581 to 11918
 
 the fourth civ (civ id 4, column 3 of the per-civ tables). Groundwork: every per-civ table gets a Khmer column. Until Khmer's own roster lands, a missing Khmer value copies Melaka's, so nothing breaks.
 
@@ -1092,94 +1092,94 @@ the fourth civ (civ id 4, column 3 of the per-civ tables). Groundwork: every per
 
 | Name | Line | What it does |
 |---|---|---|
-| `barayPlots` | 9611 | the 8 plots (top-left tile of a 2 x 2 farm): 3 above, 3 below, 1 at each end |
-| `barayPlotOf` | 9616 | which plot of Baray b this farm stands on (-1: none) |
-| `plotFarm` | 9621 | the farm standing on a plot, if any |
-| `weave` | 9646 |  |
-| `sacks` | 9647 |  |
-| `crates` | 9648 |  |
-| `banner` | 9649 |  |
-| `melakaBuilding` | 9651 |  |
-| `neutralSite` | 9701 | Neutral map sites. Pangkalan can only be built on a landing next to a settlement. |
-| `brick` | 9729 |  |
-| `meru` | 9731 | meru: stacked black thatch tiers, each narrower than the one below |
-| `surya` | 9733 | sun of Majapahit (Surya Majapahit) emblem |
-| `mjBanner` | 9734 |  |
-| `majapahitBuilding` | 9736 |  |
-| `ijukRoof` | 9793 | black ijuk gable roof with a thick dark edge |
-| `majapahitBase` | 9795 |  |
-| `hull` | 9843 | Hull with an upswept bow and stern. x0..x1 is the deck length, y the deck line. |
-| `tanja` | 9851 | Tanja sail: slanted four-sided sail between two spars, the classic Nusantara rig. |
-| `fan` | 9859 | Junk-style battened fan sail (the green sails of the great Jong). |
-| `sq` | 9867 | Square sail with a darker belly edge (European-influenced late ships). |
-| `mast` | 9868 |  |
-| `flag` | 9869 |  |
-| `oars` | 9870 | OARPH (0-3) set while a moving ship is drawn: every oar takes the same stroke together: mid, steep, mid, flat |
-| `crew` | 9875 |  |
-| `flames` | 9876 |  |
-| `navalSprite` | 9889 |  |
-| `drawCivUnit` | 9994 |  |
-| `civUnitSprite` | 10080 |  |
-| `elephantSprite` | 10085 | Chang Suek: Ayutthaya war elephant with a mahout and a spearman in a gilded howdah. 28x26 logical. |
-| `drawKhmerUnit` | 10121 |  |
-| `khmerUnitSprite` | 10165 |  |
-| `ballistaElephantSprite` | 10170 | Ballista Elephant: elephant with a large double-bow crossbow on its back, crewed by two. 28x26 logical. |
-| `khmerCanoeSprite` | 10196 | River war canoe from the Bayon naval relief: long, low, many paddlers, a carved prow. 32x18 logical. |
-| `junk` | 10224 | Battened junk sail: a tall rectangle with battens and a rounded top-front corner. |
-| `prow` | 10229 | Tall curving prow (Thai and Khmer barges). |
-| `eye` | 10231 | Painted bow eye, the mark of Vietnamese boats. |
-| `pavilion` | 10233 | Pavilion with a tiered pointed roof. |
-| `mainlandShip` | 10238 |  |
-| `civTeam` | 10369 |  |
-| `thaiRoof` | 10375 | Thai roof: steep layered gable with chofa horns at the ridge ends |
-| `vietRoof` | 10381 | Vietnamese roof: low tiled hip roof with upturned corners |
-| `prasat` | 10388 | Khmer prasat tower: stepped sandstone tower with a lotus-bud top |
-| `mainlandBuilding` | 10393 |  |
-| `pier` | 10494 |  |
-| `rack` | 10495 |  |
-| `mainlandBase` | 10497 |  |
-| `kmHash` | 10585 | deterministic hash for pit/texture placement |
-| `kmLaterite` | 10587 | laterite blocks: rusty orange-brown, staggered courses, dark pits |
-| `kmSand` | 10602 | sandstone: smooth grey-tan ashlar |
-| `kmCoping` | 10612 | sandstone coping / cornice band |
-| `kmPrasat` | 10614 | corncob prasat tower: a body with a false door, then stacked tiers tapering to a lotus bud |
-| `kmFace` | 10638 | carved Bayon face: crown, brows, closed eyes, broad nose, calm smile. s = 1 small (7x9) or 2 large (11x13) |
-| `kmNaga` | 10660 | naga balustrade: a stone serpent body on little posts, ending in a fanned multi-headed hood |
-| `kmBanner` | 10670 | blue team banner with a gold border and a small gold lotus |
-| `kmTileRoof` | 10672 | steep tile roof with ribbed tile channels and upswept gold gable horns |
-| `kmBuilding` | 10683 |  |
-| `cartBallistaSprite` | 10801 |  |
-| `kmHash` | 10849 | deterministic hash for pit/texture placement |
-| `kmLaterite` | 10851 | laterite blocks: rusty orange-brown, staggered courses, dark pits |
-| `kmSand` | 10866 | sandstone: smooth grey-tan ashlar |
-| `kmCoping` | 10876 | sandstone coping / cornice band |
-| `kmPrasat` | 10878 | corncob prasat tower: a body with a false door, then stacked tiers tapering to a lotus bud |
-| `kmFace` | 10902 | carved Bayon face: crown, brows, closed eyes, broad nose, calm smile. s = 1 small (7x9) or 2 large (11x13) |
-| `kmNaga` | 10924 | naga balustrade: a stone serpent body on little posts, ending in a fanned multi-headed hood |
-| `kmBanner` | 10934 | blue team banner with a gold border and a small gold lotus |
-| `kmTileRoof` | 10936 | steep tile roof with ribbed tile channels and upswept gold gable horns |
-| `kmBuilding` | 10947 |  |
-| `bxPaddy` | 11068 | rice paddy shared by both: water, bunds, rows of rice that grow with the level |
-| `bxSpears` | 11080 | a rack of spears (tassel colour per civ) |
-| `kmBuildingX` | 11082 |  |
-| `building` | 11135 |  |
-| `kmUnit` | 11268 |  |
-| `kmuPerson` | 11276 |  |
-| `kmuDoubleBow` | 11404 | Each bow is an arc with its tips bent back; the string runs to the nock (drawn) or straight across (shot). |
-| `kmuCrew` | 11420 | small seated/standing figure: head at y, body below |
-| `kmuElephant` | 11428 |  |
-| `kmuCart` | 11471 |  |
-| `guardUnit` | 11508 |  |
-| `gduPerson` | 11513 |  |
-| `kmaPerson` | 11617 | Khmer soldiers through the four ages (draft, art thread 2026-11-08). Load after lore/scenes/units-khmer.js. Built by gen.py from kmuPerson in... |
-| `kmAgeUnit` | 11757 |  |
-| `kmShipFor` | 11785 |  |
-| `baraySprite` | 11805 |  |
-| `barayBasket` | 11832 | a basket of rice in logical pixels of the Baray art |
+| `barayPlots` | 9613 | the 8 plots (top-left tile of a 2 x 2 farm): 3 above, 3 below, 1 at each end |
+| `barayPlotOf` | 9618 | which plot of Baray b this farm stands on (-1: none) |
+| `plotFarm` | 9623 | the farm standing on a plot, if any |
+| `weave` | 9648 |  |
+| `sacks` | 9649 |  |
+| `crates` | 9650 |  |
+| `banner` | 9651 |  |
+| `melakaBuilding` | 9653 |  |
+| `neutralSite` | 9703 | Neutral map sites. Pangkalan can only be built on a landing next to a settlement. |
+| `brick` | 9731 |  |
+| `meru` | 9733 | meru: stacked black thatch tiers, each narrower than the one below |
+| `surya` | 9735 | sun of Majapahit (Surya Majapahit) emblem |
+| `mjBanner` | 9736 |  |
+| `majapahitBuilding` | 9738 |  |
+| `ijukRoof` | 9795 | black ijuk gable roof with a thick dark edge |
+| `majapahitBase` | 9797 |  |
+| `hull` | 9845 | Hull with an upswept bow and stern. x0..x1 is the deck length, y the deck line. |
+| `tanja` | 9853 | Tanja sail: slanted four-sided sail between two spars, the classic Nusantara rig. |
+| `fan` | 9861 | Junk-style battened fan sail (the green sails of the great Jong). |
+| `sq` | 9869 | Square sail with a darker belly edge (European-influenced late ships). |
+| `mast` | 9870 |  |
+| `flag` | 9871 |  |
+| `oars` | 9872 | OARPH (0-3) set while a moving ship is drawn: every oar takes the same stroke together: mid, steep, mid, flat |
+| `crew` | 9877 |  |
+| `flames` | 9878 |  |
+| `navalSprite` | 9891 |  |
+| `drawCivUnit` | 9996 |  |
+| `civUnitSprite` | 10082 |  |
+| `elephantSprite` | 10087 | Chang Suek: Ayutthaya war elephant with a mahout and a spearman in a gilded howdah. 28x26 logical. |
+| `drawKhmerUnit` | 10123 |  |
+| `khmerUnitSprite` | 10167 |  |
+| `ballistaElephantSprite` | 10172 | Ballista Elephant: elephant with a large double-bow crossbow on its back, crewed by two. 28x26 logical. |
+| `khmerCanoeSprite` | 10198 | River war canoe from the Bayon naval relief: long, low, many paddlers, a carved prow. 32x18 logical. |
+| `junk` | 10226 | Battened junk sail: a tall rectangle with battens and a rounded top-front corner. |
+| `prow` | 10231 | Tall curving prow (Thai and Khmer barges). |
+| `eye` | 10233 | Painted bow eye, the mark of Vietnamese boats. |
+| `pavilion` | 10235 | Pavilion with a tiered pointed roof. |
+| `mainlandShip` | 10240 |  |
+| `civTeam` | 10371 |  |
+| `thaiRoof` | 10377 | Thai roof: steep layered gable with chofa horns at the ridge ends |
+| `vietRoof` | 10383 | Vietnamese roof: low tiled hip roof with upturned corners |
+| `prasat` | 10390 | Khmer prasat tower: stepped sandstone tower with a lotus-bud top |
+| `mainlandBuilding` | 10395 |  |
+| `pier` | 10496 |  |
+| `rack` | 10497 |  |
+| `mainlandBase` | 10499 |  |
+| `kmHash` | 10587 | deterministic hash for pit/texture placement |
+| `kmLaterite` | 10589 | laterite blocks: rusty orange-brown, staggered courses, dark pits |
+| `kmSand` | 10604 | sandstone: smooth grey-tan ashlar |
+| `kmCoping` | 10614 | sandstone coping / cornice band |
+| `kmPrasat` | 10616 | corncob prasat tower: a body with a false door, then stacked tiers tapering to a lotus bud |
+| `kmFace` | 10640 | carved Bayon face: crown, brows, closed eyes, broad nose, calm smile. s = 1 small (7x9) or 2 large (11x13) |
+| `kmNaga` | 10662 | naga balustrade: a stone serpent body on little posts, ending in a fanned multi-headed hood |
+| `kmBanner` | 10672 | blue team banner with a gold border and a small gold lotus |
+| `kmTileRoof` | 10674 | steep tile roof with ribbed tile channels and upswept gold gable horns |
+| `kmBuilding` | 10685 |  |
+| `cartBallistaSprite` | 10803 |  |
+| `kmHash` | 10851 | deterministic hash for pit/texture placement |
+| `kmLaterite` | 10853 | laterite blocks: rusty orange-brown, staggered courses, dark pits |
+| `kmSand` | 10868 | sandstone: smooth grey-tan ashlar |
+| `kmCoping` | 10878 | sandstone coping / cornice band |
+| `kmPrasat` | 10880 | corncob prasat tower: a body with a false door, then stacked tiers tapering to a lotus bud |
+| `kmFace` | 10904 | carved Bayon face: crown, brows, closed eyes, broad nose, calm smile. s = 1 small (7x9) or 2 large (11x13) |
+| `kmNaga` | 10926 | naga balustrade: a stone serpent body on little posts, ending in a fanned multi-headed hood |
+| `kmBanner` | 10936 | blue team banner with a gold border and a small gold lotus |
+| `kmTileRoof` | 10938 | steep tile roof with ribbed tile channels and upswept gold gable horns |
+| `kmBuilding` | 10949 |  |
+| `bxPaddy` | 11070 | rice paddy shared by both: water, bunds, rows of rice that grow with the level |
+| `bxSpears` | 11082 | a rack of spears (tassel colour per civ) |
+| `kmBuildingX` | 11084 |  |
+| `building` | 11137 |  |
+| `kmUnit` | 11270 |  |
+| `kmuPerson` | 11278 |  |
+| `kmuDoubleBow` | 11406 | Each bow is an arc with its tips bent back; the string runs to the nock (drawn) or straight across (shot). |
+| `kmuCrew` | 11422 | small seated/standing figure: head at y, body below |
+| `kmuElephant` | 11430 |  |
+| `kmuCart` | 11473 |  |
+| `guardUnit` | 11510 |  |
+| `gduPerson` | 11515 |  |
+| `kmaPerson` | 11619 | Khmer soldiers through the four ages (draft, art thread 2026-11-08). Load after lore/scenes/units-khmer.js. Built by gen.py from kmuPerson in... |
+| `kmAgeUnit` | 11759 |  |
+| `kmShipFor` | 11787 |  |
+| `baraySprite` | 11807 |  |
+| `barayBasket` | 11834 | a basket of rice in logical pixels of the Baray art |
 
 ## EXTRA 9 · The computer's Ayutthaya households
 
-`src/js/extras/09-ai-households.js` · lines 11917 to 11991
+`src/js/extras/09-ai-households.js` · lines 11919 to 11993
 
 Add-on: when the computer plays Ayutthaya it builds each house touching a paddy (and each paddy touching a house) and keeps one farmer on every paired paddy, so its houses pay household food like yours. Skipped in campaign missions and battles (g.M set). Drafted and tested by the Game demos thread (Ayutthaya AI went from 12 wins, 23 losses to 25 wins, 10 losses over 72 matches).
 
@@ -1192,12 +1192,12 @@ Add-on: when the computer plays Ayutthaya it builds each house touching a paddy 
 
 | Name | Line | What it does |
 |---|---|---|
-| `spotBeside` | 11939 | a free spot for `kind` touching building `o`, nearest the town centre |
-| `tend` | 11968 |  |
+| `spotBeside` | 11941 | a free spot for `kind` touching building `o`, nearest the town centre |
+| `tend` | 11970 |  |
 
 ## EXTRA 10 · Computer-player fixes
 
-`src/js/extras/10-ai-fixes.js` · lines 11992 to 12096
+`src/js/extras/10-ai-fixes.js` · lines 11994 to 12098
 
 Add-on from the overnight computer-vs-computer test of v0.9.49 (Game demos thread): - Big Islands: a loaded galley left idle lands its troops again, and the port builds galleys first when it is short. - Economy: now and then one villager moves from the fullest stock to the emptiest (no more wood piles and no food). - Ages: when the next age is due and unaffordable, it stops training past a home guard until it can pay. - Trade ships with no water route to the trading post give up (the player gets a message too).
 
@@ -1211,11 +1211,11 @@ Add-on from the overnight computer-vs-computer test of v0.9.49 (Game demos threa
 
 | Name | Line | What it does |
 |---|---|---|
-| `aiFix` | 12020 |  |
+| `aiFix` | 12022 |  |
 
 ## EXTRA 11 · Rowing oars
 
-`src/js/extras/11-oar-animation.js   (drafted by the demos thread, added in v0.9.53)` · lines 12097 to 12118
+`src/js/extras/11-oar-animation.js   (drafted by the demos thread, added in v0.9.53)` · lines 12099 to 12120
 
 ships under way (u.moving) swing their oars in a slow ripple; a ship at rest keeps the still picture. How: oars() in the ship-art files reads window.OARPH. While a moving ship's picture is built, this chapter sets OARPH to the stroke frame (0-3) and adds it to the sprite cache key, so each ship is drawn once per frame, then reused.
 
