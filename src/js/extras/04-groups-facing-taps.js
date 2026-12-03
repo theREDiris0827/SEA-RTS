@@ -225,7 +225,7 @@ function openGrpMenu(i, btn) {
   closeGrpMenu(); const r = btn.getBoundingClientRect();
   grpMenu = document.createElement('div');
   grpMenu.style.cssText = 'position:fixed;z-index:50;left:' + Math.min(r.left, innerWidth - 200) + 'px;bottom:' + (innerHeight - r.top + 8) + 'px;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--panel);border:2px solid var(--edge-dark);box-shadow:inset 0 0 0 2px var(--edge),0 3px 0 rgba(0,0,0,.45)';
-  const b = (t, f) => { const e = document.createElement('button'); e.className = 'cmd'; e.style.cssText = 'width:auto;min-width:170px;height:40px;min-height:0;padding:0 10px;display:flex;align-items:center;justify-content:flex-start'; e.innerHTML = '<span class="nm" style="font-size:14px">' + t + '</span>'; e.onclick = (ev) => { ev.stopPropagation(); f(); closeGrpMenu(); }; grpMenu.appendChild(e); };
+  const b = (t, f) => { const e = document.createElement('button'); e.className = 'cmd gm'; e.style.cssText = 'width:auto;min-width:170px;height:40px;min-height:0;padding:0 10px;display:flex;align-items:center;justify-content:flex-start'; e.innerHTML = '<span class="nm" style="font-size:14px">' + t + '</span>'; e.onclick = (ev) => { ev.stopPropagation(); f(); closeGrpMenu(); }; grpMenu.appendChild(e); };
   b('Group ' + (i + 1) + ': add selected', () => saveGroup(i, true));
   b('Replace with selected', () => saveGroup(i, false));
   b('Ungroup ' + (i + 1), () => { GROUPS[i] = []; updateGroupBar(true); panelKey = ''; });

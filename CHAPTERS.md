@@ -42,13 +42,13 @@ Every chapter of the game: where it sits in `index.html`, what it does, the numb
 | [EXTRA 2 · Animals and kerbau](#extra-2--animals-and-kerbau) | `src/js/extras/02-animals-kerbau.js` | 8546 to 9036 |
 | [EXTRA 3 · Smarter AI](#extra-3--smarter-ai) | `src/js/extras/03-ai-plus.js` | 9037 to 9084 |
 | [EXTRA 4 · Groups, facing and taps](#extra-4--groups-facing-and-taps) | `src/js/extras/04-groups-facing-taps.js` | 9085 to 9335 |
-| [EXTRA 5 · Compact screen](#extra-5--compact-screen) | `src/js/extras/05-compact-hud.js` | 9336 to 9460 |
-| [EXTRA 6 · Base footprints, wading, wet ports, house drop-off](#extra-6--base-footprints-wading-wet-ports-house-drop-off) | `src/js/extras/06-footprint-wading.js` | 9461 to 9510 |
-| [EXTRA 7 · Fire Arrows research](#extra-7--fire-arrows-research) | `src/js/extras/07-fire-arrows.js` | 9511 to 9577 |
-| [EXTRA 8 · Khmer](#extra-8--khmer) | `src/js/extras/08-khmer.js` | 9578 to 11915 |
-| [EXTRA 9 · The computer's Ayutthaya households](#extra-9--the-computers-ayutthaya-households) | `src/js/extras/09-ai-households.js` | 11916 to 11990 |
-| [EXTRA 10 · Computer-player fixes](#extra-10--computer-player-fixes) | `src/js/extras/10-ai-fixes.js` | 11991 to 12095 |
-| [EXTRA 11 · Rowing oars](#extra-11--rowing-oars) | `src/js/extras/11-oar-animation.js   (drafted by the demos thread, added in v0.9.53)` | 12096 to 12117 |
+| [EXTRA 5 · Compact screen](#extra-5--compact-screen) | `src/js/extras/05-compact-hud.js` | 9336 to 9461 |
+| [EXTRA 6 · Base footprints, wading, wet ports, house drop-off](#extra-6--base-footprints-wading-wet-ports-house-drop-off) | `src/js/extras/06-footprint-wading.js` | 9462 to 9511 |
+| [EXTRA 7 · Fire Arrows research](#extra-7--fire-arrows-research) | `src/js/extras/07-fire-arrows.js` | 9512 to 9578 |
+| [EXTRA 8 · Khmer](#extra-8--khmer) | `src/js/extras/08-khmer.js` | 9579 to 11916 |
+| [EXTRA 9 · The computer's Ayutthaya households](#extra-9--the-computers-ayutthaya-households) | `src/js/extras/09-ai-households.js` | 11917 to 11991 |
+| [EXTRA 10 · Computer-player fixes](#extra-10--computer-player-fixes) | `src/js/extras/10-ai-fixes.js` | 11992 to 12096 |
+| [EXTRA 11 · Rowing oars](#extra-11--rowing-oars) | `src/js/extras/11-oar-animation.js   (drafted by the demos thread, added in v0.9.53)` | 12097 to 12118 |
 | Styles | `src/css/game.css` | inside `<style>` |
 | Page layout (menus, HUD) | `src/index.html` | outside the script and styles |
 
@@ -1026,7 +1026,7 @@ group tabs 1-4 and Make group, the Face button, soldiers facing their move direc
 
 ## EXTRA 5 · Compact screen
 
-`src/js/extras/05-compact-hud.js` · lines 9336 to 9460
+`src/js/extras/05-compact-hud.js` · lines 9336 to 9461
 
 a bigger play area: no hint strip (small clock, tips pop up then fade), slim one-row panel, icon-only command buttons, smaller foldable minimap.
 
@@ -1038,13 +1038,13 @@ a bigger play area: no hint strip (small clock, tips pop up then fade), slim one
 
 | Name | Line | What it does |
 |---|---|---|
-| `nameOf` | 9408 |  |
-| `boot` | 9422 |  |
-| `compactRest` | 9445 | the parts every page gets: the minimap fold button and group tabs that appear once a group exists |
+| `nameOf` | 9409 |  |
+| `boot` | 9423 |  |
+| `compactRest` | 9446 | the parts every page gets: the minimap fold button and group tabs that appear once a group exists |
 
 ## EXTRA 6 · Base footprints, wading, wet ports, house drop-off
 
-`src/js/extras/06-footprint-wading.js` · lines 9461 to 9510
+`src/js/extras/06-footprint-wading.js` · lines 9462 to 9511
 
 buildings stand on their base only (the roof hangs over the tiles behind), land units wade through shallow water in Skirmish, a Port's deck may sit on shallow water, Ayutthaya paddy farmers drop rice at their paired house, and the panel button tidy-ups (centred icons, red Demolish, one-row queue).
 
@@ -1058,11 +1058,11 @@ buildings stand on their base only (the roof hangs over the tiles behind), land 
 
 | Name | Line | What it does |
 |---|---|---|
-| `wadeOn` | 9478 |  |
+| `wadeOn` | 9479 |  |
 
 ## EXTRA 7 · Fire Arrows research
 
-`src/js/extras/07-fire-arrows.js` · lines 9511 to 9577
+`src/js/extras/07-fire-arrows.js` · lines 9512 to 9578
 
 Panah Api (lore/siege.md): from Age 2 the Barracks can research Fire Arrows once. Archers then do extra damage to buildings and set them alight more often. Torches on melee hits stay automatic.
 
@@ -1076,11 +1076,11 @@ Panah Api (lore/siege.md): from Age 2 the Barracks can research Fire Arrows once
 
 | Name | Line | What it does |
 |---|---|---|
-| `fireArrowBtn` | 9571 | the Barracks button: research, progress, or done |
+| `fireArrowBtn` | 9572 | the Barracks button: research, progress, or done |
 
 ## EXTRA 8 · Khmer
 
-`src/js/extras/08-khmer.js` · lines 9578 to 11915
+`src/js/extras/08-khmer.js` · lines 9579 to 11916
 
 the fourth civ (civ id 4, column 3 of the per-civ tables). Groundwork: every per-civ table gets a Khmer column. Until Khmer's own roster lands, a missing Khmer value copies Melaka's, so nothing breaks.
 
@@ -1092,94 +1092,94 @@ the fourth civ (civ id 4, column 3 of the per-civ tables). Groundwork: every per
 
 | Name | Line | What it does |
 |---|---|---|
-| `barayPlots` | 9610 | the 8 plots (top-left tile of a 2 x 2 farm): 3 above, 3 below, 1 at each end |
-| `barayPlotOf` | 9615 | which plot of Baray b this farm stands on (-1: none) |
-| `plotFarm` | 9620 | the farm standing on a plot, if any |
-| `weave` | 9645 |  |
-| `sacks` | 9646 |  |
-| `crates` | 9647 |  |
-| `banner` | 9648 |  |
-| `melakaBuilding` | 9650 |  |
-| `neutralSite` | 9700 | Neutral map sites. Pangkalan can only be built on a landing next to a settlement. |
-| `brick` | 9728 |  |
-| `meru` | 9730 | meru: stacked black thatch tiers, each narrower than the one below |
-| `surya` | 9732 | sun of Majapahit (Surya Majapahit) emblem |
-| `mjBanner` | 9733 |  |
-| `majapahitBuilding` | 9735 |  |
-| `ijukRoof` | 9792 | black ijuk gable roof with a thick dark edge |
-| `majapahitBase` | 9794 |  |
-| `hull` | 9842 | Hull with an upswept bow and stern. x0..x1 is the deck length, y the deck line. |
-| `tanja` | 9850 | Tanja sail: slanted four-sided sail between two spars, the classic Nusantara rig. |
-| `fan` | 9858 | Junk-style battened fan sail (the green sails of the great Jong). |
-| `sq` | 9866 | Square sail with a darker belly edge (European-influenced late ships). |
-| `mast` | 9867 |  |
-| `flag` | 9868 |  |
-| `oars` | 9869 | OARPH (0-3) set while a moving ship is drawn: every oar takes the same stroke together: mid, steep, mid, flat |
-| `crew` | 9874 |  |
-| `flames` | 9875 |  |
-| `navalSprite` | 9888 |  |
-| `drawCivUnit` | 9993 |  |
-| `civUnitSprite` | 10079 |  |
-| `elephantSprite` | 10084 | Chang Suek: Ayutthaya war elephant with a mahout and a spearman in a gilded howdah. 28x26 logical. |
-| `drawKhmerUnit` | 10120 |  |
-| `khmerUnitSprite` | 10164 |  |
-| `ballistaElephantSprite` | 10169 | Ballista Elephant: elephant with a large double-bow crossbow on its back, crewed by two. 28x26 logical. |
-| `khmerCanoeSprite` | 10195 | River war canoe from the Bayon naval relief: long, low, many paddlers, a carved prow. 32x18 logical. |
-| `junk` | 10223 | Battened junk sail: a tall rectangle with battens and a rounded top-front corner. |
-| `prow` | 10228 | Tall curving prow (Thai and Khmer barges). |
-| `eye` | 10230 | Painted bow eye, the mark of Vietnamese boats. |
-| `pavilion` | 10232 | Pavilion with a tiered pointed roof. |
-| `mainlandShip` | 10237 |  |
-| `civTeam` | 10368 |  |
-| `thaiRoof` | 10374 | Thai roof: steep layered gable with chofa horns at the ridge ends |
-| `vietRoof` | 10380 | Vietnamese roof: low tiled hip roof with upturned corners |
-| `prasat` | 10387 | Khmer prasat tower: stepped sandstone tower with a lotus-bud top |
-| `mainlandBuilding` | 10392 |  |
-| `pier` | 10493 |  |
-| `rack` | 10494 |  |
-| `mainlandBase` | 10496 |  |
-| `kmHash` | 10584 | deterministic hash for pit/texture placement |
-| `kmLaterite` | 10586 | laterite blocks: rusty orange-brown, staggered courses, dark pits |
-| `kmSand` | 10601 | sandstone: smooth grey-tan ashlar |
-| `kmCoping` | 10611 | sandstone coping / cornice band |
-| `kmPrasat` | 10613 | corncob prasat tower: a body with a false door, then stacked tiers tapering to a lotus bud |
-| `kmFace` | 10637 | carved Bayon face: crown, brows, closed eyes, broad nose, calm smile. s = 1 small (7x9) or 2 large (11x13) |
-| `kmNaga` | 10659 | naga balustrade: a stone serpent body on little posts, ending in a fanned multi-headed hood |
-| `kmBanner` | 10669 | blue team banner with a gold border and a small gold lotus |
-| `kmTileRoof` | 10671 | steep tile roof with ribbed tile channels and upswept gold gable horns |
-| `kmBuilding` | 10682 |  |
-| `cartBallistaSprite` | 10800 |  |
-| `kmHash` | 10848 | deterministic hash for pit/texture placement |
-| `kmLaterite` | 10850 | laterite blocks: rusty orange-brown, staggered courses, dark pits |
-| `kmSand` | 10865 | sandstone: smooth grey-tan ashlar |
-| `kmCoping` | 10875 | sandstone coping / cornice band |
-| `kmPrasat` | 10877 | corncob prasat tower: a body with a false door, then stacked tiers tapering to a lotus bud |
-| `kmFace` | 10901 | carved Bayon face: crown, brows, closed eyes, broad nose, calm smile. s = 1 small (7x9) or 2 large (11x13) |
-| `kmNaga` | 10923 | naga balustrade: a stone serpent body on little posts, ending in a fanned multi-headed hood |
-| `kmBanner` | 10933 | blue team banner with a gold border and a small gold lotus |
-| `kmTileRoof` | 10935 | steep tile roof with ribbed tile channels and upswept gold gable horns |
-| `kmBuilding` | 10946 |  |
-| `bxPaddy` | 11067 | rice paddy shared by both: water, bunds, rows of rice that grow with the level |
-| `bxSpears` | 11079 | a rack of spears (tassel colour per civ) |
-| `kmBuildingX` | 11081 |  |
-| `building` | 11134 |  |
-| `kmUnit` | 11267 |  |
-| `kmuPerson` | 11275 |  |
-| `kmuDoubleBow` | 11403 | Each bow is an arc with its tips bent back; the string runs to the nock (drawn) or straight across (shot). |
-| `kmuCrew` | 11419 | small seated/standing figure: head at y, body below |
-| `kmuElephant` | 11427 |  |
-| `kmuCart` | 11470 |  |
-| `guardUnit` | 11507 |  |
-| `gduPerson` | 11512 |  |
-| `kmaPerson` | 11616 | Khmer soldiers through the four ages (draft, art thread 2026-11-08). Load after lore/scenes/units-khmer.js. Built by gen.py from kmuPerson in... |
-| `kmAgeUnit` | 11756 |  |
-| `kmShipFor` | 11784 |  |
-| `baraySprite` | 11804 |  |
-| `barayBasket` | 11831 | a basket of rice in logical pixels of the Baray art |
+| `barayPlots` | 9611 | the 8 plots (top-left tile of a 2 x 2 farm): 3 above, 3 below, 1 at each end |
+| `barayPlotOf` | 9616 | which plot of Baray b this farm stands on (-1: none) |
+| `plotFarm` | 9621 | the farm standing on a plot, if any |
+| `weave` | 9646 |  |
+| `sacks` | 9647 |  |
+| `crates` | 9648 |  |
+| `banner` | 9649 |  |
+| `melakaBuilding` | 9651 |  |
+| `neutralSite` | 9701 | Neutral map sites. Pangkalan can only be built on a landing next to a settlement. |
+| `brick` | 9729 |  |
+| `meru` | 9731 | meru: stacked black thatch tiers, each narrower than the one below |
+| `surya` | 9733 | sun of Majapahit (Surya Majapahit) emblem |
+| `mjBanner` | 9734 |  |
+| `majapahitBuilding` | 9736 |  |
+| `ijukRoof` | 9793 | black ijuk gable roof with a thick dark edge |
+| `majapahitBase` | 9795 |  |
+| `hull` | 9843 | Hull with an upswept bow and stern. x0..x1 is the deck length, y the deck line. |
+| `tanja` | 9851 | Tanja sail: slanted four-sided sail between two spars, the classic Nusantara rig. |
+| `fan` | 9859 | Junk-style battened fan sail (the green sails of the great Jong). |
+| `sq` | 9867 | Square sail with a darker belly edge (European-influenced late ships). |
+| `mast` | 9868 |  |
+| `flag` | 9869 |  |
+| `oars` | 9870 | OARPH (0-3) set while a moving ship is drawn: every oar takes the same stroke together: mid, steep, mid, flat |
+| `crew` | 9875 |  |
+| `flames` | 9876 |  |
+| `navalSprite` | 9889 |  |
+| `drawCivUnit` | 9994 |  |
+| `civUnitSprite` | 10080 |  |
+| `elephantSprite` | 10085 | Chang Suek: Ayutthaya war elephant with a mahout and a spearman in a gilded howdah. 28x26 logical. |
+| `drawKhmerUnit` | 10121 |  |
+| `khmerUnitSprite` | 10165 |  |
+| `ballistaElephantSprite` | 10170 | Ballista Elephant: elephant with a large double-bow crossbow on its back, crewed by two. 28x26 logical. |
+| `khmerCanoeSprite` | 10196 | River war canoe from the Bayon naval relief: long, low, many paddlers, a carved prow. 32x18 logical. |
+| `junk` | 10224 | Battened junk sail: a tall rectangle with battens and a rounded top-front corner. |
+| `prow` | 10229 | Tall curving prow (Thai and Khmer barges). |
+| `eye` | 10231 | Painted bow eye, the mark of Vietnamese boats. |
+| `pavilion` | 10233 | Pavilion with a tiered pointed roof. |
+| `mainlandShip` | 10238 |  |
+| `civTeam` | 10369 |  |
+| `thaiRoof` | 10375 | Thai roof: steep layered gable with chofa horns at the ridge ends |
+| `vietRoof` | 10381 | Vietnamese roof: low tiled hip roof with upturned corners |
+| `prasat` | 10388 | Khmer prasat tower: stepped sandstone tower with a lotus-bud top |
+| `mainlandBuilding` | 10393 |  |
+| `pier` | 10494 |  |
+| `rack` | 10495 |  |
+| `mainlandBase` | 10497 |  |
+| `kmHash` | 10585 | deterministic hash for pit/texture placement |
+| `kmLaterite` | 10587 | laterite blocks: rusty orange-brown, staggered courses, dark pits |
+| `kmSand` | 10602 | sandstone: smooth grey-tan ashlar |
+| `kmCoping` | 10612 | sandstone coping / cornice band |
+| `kmPrasat` | 10614 | corncob prasat tower: a body with a false door, then stacked tiers tapering to a lotus bud |
+| `kmFace` | 10638 | carved Bayon face: crown, brows, closed eyes, broad nose, calm smile. s = 1 small (7x9) or 2 large (11x13) |
+| `kmNaga` | 10660 | naga balustrade: a stone serpent body on little posts, ending in a fanned multi-headed hood |
+| `kmBanner` | 10670 | blue team banner with a gold border and a small gold lotus |
+| `kmTileRoof` | 10672 | steep tile roof with ribbed tile channels and upswept gold gable horns |
+| `kmBuilding` | 10683 |  |
+| `cartBallistaSprite` | 10801 |  |
+| `kmHash` | 10849 | deterministic hash for pit/texture placement |
+| `kmLaterite` | 10851 | laterite blocks: rusty orange-brown, staggered courses, dark pits |
+| `kmSand` | 10866 | sandstone: smooth grey-tan ashlar |
+| `kmCoping` | 10876 | sandstone coping / cornice band |
+| `kmPrasat` | 10878 | corncob prasat tower: a body with a false door, then stacked tiers tapering to a lotus bud |
+| `kmFace` | 10902 | carved Bayon face: crown, brows, closed eyes, broad nose, calm smile. s = 1 small (7x9) or 2 large (11x13) |
+| `kmNaga` | 10924 | naga balustrade: a stone serpent body on little posts, ending in a fanned multi-headed hood |
+| `kmBanner` | 10934 | blue team banner with a gold border and a small gold lotus |
+| `kmTileRoof` | 10936 | steep tile roof with ribbed tile channels and upswept gold gable horns |
+| `kmBuilding` | 10947 |  |
+| `bxPaddy` | 11068 | rice paddy shared by both: water, bunds, rows of rice that grow with the level |
+| `bxSpears` | 11080 | a rack of spears (tassel colour per civ) |
+| `kmBuildingX` | 11082 |  |
+| `building` | 11135 |  |
+| `kmUnit` | 11268 |  |
+| `kmuPerson` | 11276 |  |
+| `kmuDoubleBow` | 11404 | Each bow is an arc with its tips bent back; the string runs to the nock (drawn) or straight across (shot). |
+| `kmuCrew` | 11420 | small seated/standing figure: head at y, body below |
+| `kmuElephant` | 11428 |  |
+| `kmuCart` | 11471 |  |
+| `guardUnit` | 11508 |  |
+| `gduPerson` | 11513 |  |
+| `kmaPerson` | 11617 | Khmer soldiers through the four ages (draft, art thread 2026-11-08). Load after lore/scenes/units-khmer.js. Built by gen.py from kmuPerson in... |
+| `kmAgeUnit` | 11757 |  |
+| `kmShipFor` | 11785 |  |
+| `baraySprite` | 11805 |  |
+| `barayBasket` | 11832 | a basket of rice in logical pixels of the Baray art |
 
 ## EXTRA 9 · The computer's Ayutthaya households
 
-`src/js/extras/09-ai-households.js` · lines 11916 to 11990
+`src/js/extras/09-ai-households.js` · lines 11917 to 11991
 
 Add-on: when the computer plays Ayutthaya it builds each house touching a paddy (and each paddy touching a house) and keeps one farmer on every paired paddy, so its houses pay household food like yours. Skipped in campaign missions and battles (g.M set). Drafted and tested by the Game demos thread (Ayutthaya AI went from 12 wins, 23 losses to 25 wins, 10 losses over 72 matches).
 
@@ -1192,12 +1192,12 @@ Add-on: when the computer plays Ayutthaya it builds each house touching a paddy 
 
 | Name | Line | What it does |
 |---|---|---|
-| `spotBeside` | 11938 | a free spot for `kind` touching building `o`, nearest the town centre |
-| `tend` | 11967 |  |
+| `spotBeside` | 11939 | a free spot for `kind` touching building `o`, nearest the town centre |
+| `tend` | 11968 |  |
 
 ## EXTRA 10 · Computer-player fixes
 
-`src/js/extras/10-ai-fixes.js` · lines 11991 to 12095
+`src/js/extras/10-ai-fixes.js` · lines 11992 to 12096
 
 Add-on from the overnight computer-vs-computer test of v0.9.49 (Game demos thread): - Big Islands: a loaded galley left idle lands its troops again, and the port builds galleys first when it is short. - Economy: now and then one villager moves from the fullest stock to the emptiest (no more wood piles and no food). - Ages: when the next age is due and unaffordable, it stops training past a home guard until it can pay. - Trade ships with no water route to the trading post give up (the player gets a message too).
 
@@ -1211,11 +1211,11 @@ Add-on from the overnight computer-vs-computer test of v0.9.49 (Game demos threa
 
 | Name | Line | What it does |
 |---|---|---|
-| `aiFix` | 12019 |  |
+| `aiFix` | 12020 |  |
 
 ## EXTRA 11 · Rowing oars
 
-`src/js/extras/11-oar-animation.js   (drafted by the demos thread, added in v0.9.53)` · lines 12096 to 12117
+`src/js/extras/11-oar-animation.js   (drafted by the demos thread, added in v0.9.53)` · lines 12097 to 12118
 
 ships under way (u.moving) swing their oars in a slow ripple; a ship at rest keeps the still picture. How: oars() in the ship-art files reads window.OARPH. While a moving ship's picture is built, this chapter sets OARPH to the stroke frame (0-3) and adds it to the sprite cache key, so each ship is drawn once per frame, then reused.
 

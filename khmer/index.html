@@ -7443,7 +7443,7 @@ function fitMenuText() {
 }
 addEventListener('resize', fitMenuText);
 document.addEventListener('change', (e) => { if (e.target && e.target.id === 'm-csel') { encyCiv = e.target.value; renderEncy(); } });
-const BUILD = '0.9.68 \u00b7 30 Nov 2026';
+const BUILD = '0.9.69 \u00b7 3 Dec 2026';
 /* deleting the saved game takes two taps: the first turns the button red and asks */
 let delT = 0;
 // two-tap Delete on the home screen
@@ -13241,7 +13241,7 @@ function openGrpMenu(i, btn) {
   closeGrpMenu(); const r = btn.getBoundingClientRect();
   grpMenu = document.createElement('div');
   grpMenu.style.cssText = 'position:fixed;z-index:50;left:' + Math.min(r.left, innerWidth - 200) + 'px;bottom:' + (innerHeight - r.top + 8) + 'px;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--panel);border:2px solid var(--edge-dark);box-shadow:inset 0 0 0 2px var(--edge),0 3px 0 rgba(0,0,0,.45)';
-  const b = (t, f) => { const e = document.createElement('button'); e.className = 'cmd'; e.style.cssText = 'width:auto;min-width:170px;height:40px;min-height:0;padding:0 10px;display:flex;align-items:center;justify-content:flex-start'; e.innerHTML = '<span class="nm" style="font-size:14px">' + t + '</span>'; e.onclick = (ev) => { ev.stopPropagation(); f(); closeGrpMenu(); }; grpMenu.appendChild(e); };
+  const b = (t, f) => { const e = document.createElement('button'); e.className = 'cmd gm'; e.style.cssText = 'width:auto;min-width:170px;height:40px;min-height:0;padding:0 10px;display:flex;align-items:center;justify-content:flex-start'; e.innerHTML = '<span class="nm" style="font-size:14px">' + t + '</span>'; e.onclick = (ev) => { ev.stopPropagation(); f(); closeGrpMenu(); }; grpMenu.appendChild(e); };
   b('Group ' + (i + 1) + ': add selected', () => saveGroup(i, true));
   b('Replace with selected', () => saveGroup(i, false));
   b('Ungroup ' + (i + 1), () => { GROUPS[i] = []; updateGroupBar(true); panelKey = ''; });
@@ -13316,6 +13316,7 @@ body.cmp .p-cmds, body.cmp .p-cmds.bld { grid-column: 1 / -1; grid-template-colu
 body.cmp .cmd, body.cmp .p-cmds.bld .cmd { min-height: 0; padding: 3px 1px 2px; }
 body.cmp .cmd img { width: 26px; height: 26px; }
 body.cmp .cmd .nm, body.cmp .cmd .en { display: none; }
+body.cmp .cmd.gm .nm { display: block; }   /* the group tab menu keeps its words */
 /* buildings and units keep their names (Iylia): players should see what each one is */
 body.cmp .cmd[data-a="build"] .nm, body.cmp .cmd[data-a="build"] .en, body.cmp .cmd[data-a="train"] .nm, body.cmp .cmd[data-a="train"] .en, body.cmp .cmd.lock .nm, body.cmp .cmd.lock .en { display: block; }
 body.cmp .p-cmds.bld, body.cmp .p-cmds:has([data-a="train"]) { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }

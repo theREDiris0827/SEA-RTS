@@ -49,6 +49,7 @@ body.cmp .p-cmds, body.cmp .p-cmds.bld { grid-column: 1 / -1; grid-template-colu
 body.cmp .cmd, body.cmp .p-cmds.bld .cmd { min-height: 0; padding: 3px 1px 2px; }
 body.cmp .cmd img { width: 26px; height: 26px; }
 body.cmp .cmd .nm, body.cmp .cmd .en { display: none; }
+body.cmp .cmd.gm .nm { display: block; }   /* the group tab menu keeps its words */
 /* buildings and units keep their names (Iylia): players should see what each one is */
 body.cmp .cmd[data-a="build"] .nm, body.cmp .cmd[data-a="build"] .en, body.cmp .cmd[data-a="train"] .nm, body.cmp .cmd[data-a="train"] .en, body.cmp .cmd.lock .nm, body.cmp .cmd.lock .en { display: block; }
 body.cmp .p-cmds.bld, body.cmp .p-cmds:has([data-a="train"]) { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
