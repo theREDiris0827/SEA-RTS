@@ -108,7 +108,10 @@ for (const k of ['house', 'granary', 'port', 'barracks', 'patirthan', 'tower', '
 Game.prototype.genMap = function () { genStrait(this); };
 Game.prototype.populate = function () { this.civs = [1, 0]; CIVMAP = [1, 0]; popStrait(this); };
 function coastY(g, x) { return isy(18) + Math.round((fbm(x * 0.15 / MX, 1.5, g.seed + 2) - 0.5) * 3 * MY); }
-function cityStreet(x, y) { return (x >= GATE_S.tx - 1 && x <= GATE_S.tx && y >= isy(7)) || y === isy(8) || y === isy(8) + 1 || (y === isy(12) && x > CITY.x0 && x < HARBOUR.inlet[0]); }
+function cityStreet(x, y) { // the market square by the harbour (2026-12-06)
+  if (x >= Math.round(56 * W / 96) && x <= Math.round(68 * W / 96) && y >= Math.round(11 * H / 72) && y <= Math.round(14 * H / 72)) return true;
+  // the royal road runs on up to the palace steps (2026-12-03)
+  return (x >= GATE_S.tx - 1 && x <= GATE_S.tx && y >= isy(7)) || (x >= GATE_S.tx - 2 && x <= GATE_S.tx && y >= isy(5) - 1 && y < isy(7)) || y === isy(8) || y === isy(8) + 1 || (y === isy(12) && x > CITY.x0 && x < HARBOUR.inlet[0]); }
 function inCity(x, y) { return x > CITY.x0 && x < CITY.x1 && y > CITY.y0 && y < CITY.y1; }
 function onIsle(x, y, s) { return Math.hypot((x + 0.5 - ISLE.cx) / ISLE.rx, (y + 0.5 - ISLE.cy) / ISLE.ry) + (hash2(x, y, s + 7) - 0.5) * 0.12 < 1; }
 function onIslet(x, y) { return Math.hypot((x + 0.5 - mx(51)) / MX, (y + 0.5 - sy(31)) / MY) < 2.3; }
@@ -123,7 +126,7 @@ function genStrait(g) {
     terr[y * W + x] = t;
   }
   // inside the walls and along the walls: open ground
-  for (let y = CITY.y0 - 1; y <= CITY.y1 + 1; y++) for (let x = CITY.x0 - 1; x <= CITY.x1 + 1; x++) if (g.inb(x, y)) terr[y * W + x] = (inCity(x, y) && !cityStreet(x, y) && hash2(x, y, s) < 0.85) ? T.GRASS : T.DIRT;
+  for (let y = CITY.y0 - 1; y <= CITY.y1 + 1; y++) for (let x = CITY.x0 - 1; x <= CITY.x1 + 1; x++) if (g.inb(x, y)) terr[y * W + x] = (inCity(x, y) && !cityStreet(x, y)) ? T.GRASS : T.DIRT;
   // the harbour inlet in the city's south-east corner, open to the sea
   { const [ix0, ix1, iy0] = HARBOUR.inlet;
     for (let x = ix0; x <= ix1; x++) for (let y = iy0; y < H && terr[y * W + x] <= T.SAND; y++) terr[y * W + x] = (y > iy0 && x > ix0 && x < ix1) ? T.DEEP : T.SHALLOW; }
@@ -154,15 +157,22 @@ function popStrait(g) {
     if (x === GATE_W.tx && y === GATE_W.ty) { const b = g.addBuilding('gate', 1, x, y, true); b.gk = 'w'; b.maxHp = b.hp = 3600; M.gateW = b.id; continue; }
     g.addBuilding('cwall', 1, x, y, true);
   }
-  const B = (kind, x, y) => g.addBuilding(kind, 1, ix(x), isy(y), true);
-  const pal = B('palace', 29, 3); M.palace = pal.id;
-  const tre = B('bendahari', 16, 5); M.treasury = tre.id;
-  B('barracks', 34, 4);
-  for (const [x, y] of [[38, 4], [41, 4]]) B('granary', x, y);
-  for (const x of [19, 22, 25]) { B('house', x, 3); B('house', x, 6); }
-  B('house', 16, 3); B('house', 44, 4);
-  for (const x of [16, 19, 22, 25, 34, 37, 40]) B('house', x, 10);
-  for (const [x, y] of [[17, 13], [26, 13], [35, 13], [41, 13]]) B('tower', x, y);
+  // the same city as Melaka m1, planned in quarters (Iylia, 2026-12-04/06)
+  const R = (kind, x, y) => g.addBuilding(kind, 1, Math.round(x * W / 96), Math.round(y * H / 72), true);
+  M.palace = R('palace', 44, 6).id;
+  M.treasury = R('bendahari', 24, 9).id;      // the treasurer lives by the postern
+  R('granary', 40, 9); R('granary', 50, 9);   // the royal rice stores either side of the palace
+  for (const x of [24, 28, 32, 36]) R('house', x, 5);
+  for (const x of [28, 32, 36]) R('house', x, 9);
+  for (const x of [28, 32, 36]) R('house', x, 12);
+  for (const x of [58, 62, 66, 70]) { R('house', x, 5); R('house', x, 9); }       // merchants' houses
+  for (const x of [24, 28, 32, 36, 40]) R('house', x, 18);
+  for (const x of [51, 55, 59]) R('store', x, 18);                                  // warehouses on the harbour lane
+  // the south wall faces the siege (Iylia, 2026-12-06): no fields here, a soldiers' quarter and a close row of watchtowers
+  R('barracks', 41, 24);
+  // fewer towers, set right against the walls (Iylia, 2026-12-06): four on the south wall, one by the west gate, one on the east wall
+  for (const x of [25, 35, 53, 62]) R('tower', x, 26);
+  R('tower', 22, 11); R('tower', 70, 12);
   const ht = g.addBuilding('tower', 1, HARBOUR.tower[0], HARBOUR.tower[1], true); ht.outer = true;
   const port = g.addBuilding('port', 1, HARBOUR.port[0], HARBOUR.port[1], true); port.harbour = true; M.port = port.id;
   /* --- the kampung outside the walls: timber houses, rice stores and fields --- */

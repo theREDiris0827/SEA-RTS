@@ -7414,7 +7414,7 @@ function fitMenuText() {
 }
 addEventListener('resize', fitMenuText);
 document.addEventListener('change', (e) => { if (e.target && e.target.id === 'm-csel') { encyCiv = e.target.value; renderEncy(); } });
-const BUILD = '0.9.70 \u00b7 3 Dec 2026';
+const BUILD = '0.9.71 \u00b7 6 Dec 2026';
 /* deleting the saved game takes two taps: the first turns the button red and asks */
 let delT = 0;
 // two-tap Delete on the home screen
@@ -9106,7 +9106,10 @@ function sandAndCliffs(g, ridges) {
 const TM_HB = { inlet: [ix(44), ix(48), isy(11)], port: [ix(44), isy(11) - 1], tower: [ix(50), isy(12)] };
 const TM = { x0: ix(14), x1: ix(48), y0: isy(2), y1: isy(15), gate: [ix(31), isy(15)], postern: [ix(14), isy(8)], isle: { cx: mx(30), cy: sy(33), rx: mx(9.5), ry: my(4.8) }, village: [ix(33), isy(30)] };
 function tmCoastY(g, x) { return isy(18) + Math.round((fbm(x * 0.15 / MX, 1.5, g.seed + 2) - 0.5) * 3 * MY); }
-function tmStreet(x, y) { return (x >= TM.gate[0] - 1 && x <= TM.gate[0] && y >= isy(7)) || y === isy(8) || y === isy(8) + 1 || (y === isy(12) && x > TM.x0 && x < TM_HB.inlet[0]); }
+function tmStreet(x, y) { // the market square by the harbour (2026-12-06)
+  if (x >= Math.round(56 * W / 96) && x <= Math.round(68 * W / 96) && y >= Math.round(11 * H / 72) && y <= Math.round(14 * H / 72)) return true;
+  // the royal road runs on up to the palace steps (2026-12-03)
+  return (x >= TM.gate[0] - 1 && x <= TM.gate[0] && y >= isy(7)) || (x >= TM.gate[0] - 1 && x <= TM.gate[0] && y >= isy(5) - 1 && y < isy(7)) || y === isy(8) || y === isy(8) + 1 || (y === isy(12) && x > TM.x0 && x < TM_HB.inlet[0]); }
 function tmInCity(x, y) { return x > TM.x0 && x < TM.x1 && y > TM.y0 && y < TM.y1; }
 function tmOnIsle(x, y, s) { const I = TM.isle; return Math.hypot((x + 0.5 - I.cx) / I.rx, (y + 0.5 - I.cy) / I.ry) + (hash2(x, y, s + 7) - 0.5) * 0.12 < 1; }
 function tmOnIslet(x, y) { return Math.hypot((x + 0.5 - mx(51)) / MX, (y + 0.5 - sy(31)) / MY) < 2.3; }
@@ -9123,7 +9126,7 @@ function genTemasek(g) {
   // the harbour inlet east of the walls
 
   // inside the walls: trodden ground and grass; a dirt berm along the walls
-  for (let y = TM.y0 - 1; y <= TM.y1 + 1; y++) for (let x = TM.x0 - 1; x <= TM.x1 + 1; x++) if (g.inb(x, y)) terr[y * W + x] = (tmInCity(x, y) && !tmStreet(x, y) && hash2(x, y, s) < 0.85) ? T.GRASS : T.DIRT;
+  for (let y = TM.y0 - 1; y <= TM.y1 + 1; y++) for (let x = TM.x0 - 1; x <= TM.x1 + 1; x++) if (g.inb(x, y)) terr[y * W + x] = (tmInCity(x, y) && !tmStreet(x, y)) ? T.GRASS : T.DIRT;
   // the harbour inlet in the city's south-east corner, open to the sea
   { const [ix0, ix1, iy0] = TM_HB.inlet;
     for (let x = ix0; x <= ix1; x++) for (let y = iy0; y < H && terr[y * W + x] <= T.SAND; y++) terr[y * W + x] = (y > iy0 && x > ix0 && x < ix1) ? T.DEEP : T.SHALLOW; }
@@ -9159,15 +9162,23 @@ function popTemasek(g) {
   /* --- the city --- */
   // laid out in rows along the streets: the palace at the head of the royal road, houses facing the cross street
   const B = (kind, x, y) => g.addBuilding(kind, 0, ix(x), isy(y), true);
-  B('palace', 29, 3);
-  M.treasury = B('bendahari', 16, 5).id;      // the treasurer lives by the postern
-  B('barracks', 34, 4);
-  for (const [x, y] of [[38, 4], [41, 4]]) B('granary', x, y);
-  for (const x of [19, 22, 25]) { B('house', x, 3); B('house', x, 6); }
-  B('house', 16, 2 + 1);
-  for (const x of [16, 19, 22, 25, 34, 37, 40]) B('house', x, 10);
-  for (const x of [44]) B('house', x, 4);
-  for (const [x, y] of [[17, 13], [26, 13], [35, 13], [41, 13]]) B('tower', x, y);
+  // planned in quarters (Iylia, 2026-12-04): royal quarter in the north, homes west, merchants and warehouses east by the
+  // harbour, the market street between, and a soldiers' and rice quarter along the south wall. Tile coordinates on the 96x72 map.
+  const R = (kind, x, y) => g.addBuilding(kind, 0, Math.round(x * W / 96), Math.round(y * H / 72), true);
+  R('palace', 44, 6);
+  M.treasury = R('bendahari', 24, 9).id;      // the treasurer lives by the postern
+  R('granary', 40, 9); R('granary', 50, 9);   // the royal rice stores either side of the palace
+  for (const x of [24, 28, 32, 36]) R('house', x, 5);
+  for (const x of [28, 32, 36]) R('house', x, 9);
+  for (const x of [28, 32, 36]) R('house', x, 12);
+  for (const x of [58, 62, 66, 70]) { R('house', x, 5); R('house', x, 9); }       // merchants' houses
+  for (const x of [24, 28, 32, 36, 40]) R('house', x, 18);
+  for (const x of [51, 55, 59]) R('store', x, 18);                                  // warehouses on the harbour lane
+  // the south wall faces the siege (Iylia, 2026-12-06): no fields here, a soldiers' quarter and a close row of watchtowers
+  R('barracks', 41, 24);
+  // fewer towers, set right against the walls (Iylia, 2026-12-06): four on the south wall, one by the west gate, one on the east wall
+  for (const x of [25, 35, 53, 62]) R('tower', x, 26);
+  R('tower', 22, 11); R('tower', 70, 12);
   const ht = g.addBuilding('tower', 0, TM_HB.tower[0], TM_HB.tower[1], true); ht.outer = true;
   g.addBuilding('port', 0, TM_HB.port[0], TM_HB.port[1], true);
   /* --- the kampung outside the walls: timber houses, a rice store by each group of fields --- */
@@ -9199,9 +9210,10 @@ function popTemasek(g) {
     }
   };
   const inWalls = (x, y) => tmInCity(x, y);
-  place('berry', mx(33), sy(7), 1.2, 3, inWalls);   // the palace garden
-  place('berry', mx(27), sy(7), 1.2, 3, inWalls);
-  place('gold', mx(37), sy(7), 1.3, 3, inWalls);    // the treasury's store
+  // kept in neat rows (Iylia, 2026-12-03): the palace garden west of the palace, the treasury's gold beside the Bendahari
+  const row = (kind, x0, y0, n) => { x0 = Math.round(x0); y0 = Math.round(y0); for (let i = 0, k = 0; k < n && i < n + 6; i++) { const x = x0 + i, y = y0; if (g.freeTile(x, y) && inWalls(x, y)) { g.addNode(kind, x, y); k++; } } };
+  row('berry', 53, 6, 3); row('berry', 53, 7, 3);                                  // the palace garden
+  row('gold', 24, 12, 3);                                                           // the treasury's gold, below the Bendahari
   for (let i = 0, n = 0; i < 1400 && n < 20; i++) {
     const x = ix(6) + Math.floor(rng() * mx(52)), y = isy(21) + Math.floor(rng() * (sy(45) - sy(21)));
     if (g.isWater(x, y) && !g.block[y * W + x]) { g.addNode('fish', x, y); n++; }
@@ -14891,7 +14903,22 @@ const MOBS = [], mobSprite = null;
 
 return { PROPS, MOBS, propSprite, mobSprite };
 })();
-const DRESS_ITEMS = [["shrine",9,4],["graves",10.5,6],["bamboo",12,3],["bamboo",12,13],["stall",28,11],["stall",34,11],["well",22,9],["banana",45,7],["banana",17,2.8]].map(i => [i[0], i[1] * W / 64, i[2] * H / 48].concat(i.slice(3)))
+const DRESS_ITEMS = /* Singapura (shared by Melaka m1 and Treasurer's Gate), planned in quarters (Iylia, 2026-12-04).
+   [kind, tx, ty, frame, 'x'] = placed exactly. Written for the 96x72 city; scaled for other sizes. */
+[
+  // the market square (2026-12-06): a row of stalls along the back, a row facing them by the street, a well in the middle
+  ["stall", 57.5, 11.9, 0, "x"], ["stall", 60.5, 11.9, 1, "x"], ["stall", 63.5, 11.9, 0, "x"], ["stall", 66.5, 11.9, 1, "x"],
+  ["stall", 57.5, 14.6, 1, "x"], ["stall", 60.5, 14.6, 0, "x"], ["stall", 66.5, 14.6, 1, "x"],
+  ["well", 63.5, 13.5, 0, "x"],
+  ["spice", 59, 13.2, 0, "x"], ["jars", 67.6, 13.2, 0, "x"], ["crates", 61.9, 13.2, 0, "x"], ["cart", 65.4, 13.3, 0, "x"],
+  // goods on the quay by the port
+  ["crates", 64.6, 20.7, 0, "x"], ["jars", 65.3, 21.6, 0, "x"], ["crates", 63.7, 21.6, 0, "x"],
+  // the soldiers' yard by the barracks
+  ["arrows", 44.7, 27.3, 0, "x"], ["drum", 40.4, 27.3, 0, "x"],
+  // two timber jetties out from the west quay, with sampans tied alongside
+  ["jetty", 66, 23.4, 3, "x"], ["jetty", 66, 28.4, 4, "x"],
+  ["sampan", 67.6, 24.9, 0, "x"], ["sampan", 69.2, 29.9, 1, "x"], ["sampan", 70.4, 22.6, 0, "x"]
+].map(i => W === 96 ? i : [i[0], i[1] * W / 96, i[2] * H / 72].concat(i.slice(3)))
 ;
 /* ===== campaign-dress/dress.js ===== */
 /* Campaign map dressing for mission pages: props, ground detail and ambient life from the art book
@@ -14922,12 +14949,18 @@ function cdBuild(g) {
     const p = near(x, y, 2); if (!p) return;
     D.mobs.push({ kind, x: p[0], y: p[1], hx: p[0], hy: p[1], r: r || 2.5, tx: p[0], ty: p[1], wait: hash2(Math.floor(x * 3), Math.floor(y * 5), 9) * 3, f: 0, dir: 1, ft: 0, b: anchor || null });
   };
+  // a walled town stays tidy (Iylia, 2026-12-03): no yard clutter, rocks or torches inside, only the hand-placed trade quarter
+  const walls = g.buildings.filter(b => b.kind === 'wall' || b.kind === 'gate' || b.kind === 'cwall');
+  const wb = walls.length > 8 ? walls.reduce((r, b) => [Math.min(r[0], b.tx), Math.min(r[1], b.ty), Math.max(r[2], b.tx), Math.max(r[3], b.ty)], [W, H, 0, 0]) : null;
+  const walled = (x, y) => wb && x >= wb[0] && x <= wb[2] && y >= wb[1] && y <= wb[3];
+  D.wb = wb;
   const yard = ['banana', 'jars', 'ricemat', 'banana', 'banana', 'well'];
   let n = 0;
   for (const b of g.buildings) {
     if (b.hp <= 0) continue;
     const h = hash2(b.tx, b.ty, 61), cx = b.tx + b.size / 2, cy = b.ty + (b.h || b.size) / 2, by = b.ty + (b.h || b.size);
     n++;
+    if (walled(cx, cy) && b.kind !== 'port') continue;
     if (b.kind === 'house') {
       if (h < 0.25) P(yard[Math.floor(h * 97) % yard.length], b.tx + (h < 0.32 ? b.size + 0.4 : -0.6), by - 0.3, n % 3, b);
       if (h > 0.72) mob(['chicken', 'child', 'chicken', 'goat', 'dog'][(b.tx + b.ty) % 5], cx, by + 0.8, 2, b);
@@ -14935,9 +14968,6 @@ function cdBuild(g) {
     else if (b.kind === 'farm' || b.kind === 'sawah') { if (h < 0.45) mob(h < 0.2 ? 'buffalo' : 'egret', cx, cy, 2.5); }
     else if (b.kind === 'port' || b.kind === 'tradepost') { P('crates', b.tx - 0.5, by, 0, b); }
     else if (b.kind === 'store') { P('crates', b.tx + b.size + 0.4, by - 0.4, 0, b); }
-    else if (b.kind === 'palace' || b.kind === 'towncentre' || b.kind === 'bendahari') {
-      P('lantern', b.tx - 0.4, by, 0, b); P('lantern', b.tx + b.size + 0.4, by, 1, b);
-    }
   }
   // the shore: nets, driftwood, a fisherman; a kelong and leaping fish out on the water
   let shoreN = 0;
@@ -14962,10 +14992,6 @@ function cdBuild(g) {
   }
   // greenery on open grass, clear of buildings and walls: bamboo, banana, nipa, ferns, the odd log or rock
   const green = ['bamboo', 'banana', 'fern', 'bamboo', 'nipa', 'banana', 'log', 'rock'];
-  // not inside a walled town: the streets stay clear
-  const walls = g.buildings.filter(b => b.kind === 'wall' || b.kind === 'gate' || b.kind === 'cwall');
-  const wb = walls.length > 8 ? walls.reduce((r, b) => [Math.min(r[0], b.tx), Math.min(r[1], b.ty), Math.max(r[2], b.tx), Math.max(r[3], b.ty)], [W, H, 0, 0]) : null;
-  const walled = (x, y) => wb && x >= wb[0] && x <= wb[2] && y >= wb[1] && y <= wb[3];
   for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
     if (t[y * W + x] !== T.GRASS) continue;
     const h = hash2(x, y, 91); if (h > 0.09) continue;
@@ -14977,14 +15003,43 @@ function cdBuild(g) {
   }
   // the page's own hand-placed items
   for (const it of (typeof DRESS_ITEMS !== 'undefined' ? DRESS_ITEMS : [])) {
-    if (it[3] === 'm') mob(it[0], it[1], it[2], it[4] || 2.5); else P(it[0], it[1], it[2], it[3] || 0);
+    if (it[3] === 'm') mob(it[0], it[1], it[2], it[4] || 2.5); else if (it[4] === 'x') D.props.push({ kind: it[0], x: it[1], y: it[2], f: it[3] || 0, water: g.isWater(Math.floor(it[1]), Math.floor(it[2])) }); else P(it[0], it[1], it[2], it[3] || 0);
   }
   // ground: tufts and flowers on grass, stones and ruts on dirt
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
     if (g.block[y * W + x]) continue;
     const v = t[y * W + x], h = hash2(x, y, 77);
+    if (walled(x, y) && v !== T.GRASS) continue;
     if (v === T.GRASS && h < 0.16) D.decals.push({ kind: h < 0.11 ? 'tuft' : h < 0.14 ? 'flowers' : 'fern', x: x + 0.2 + hash2(x, y, 78) * 0.6, y: y + 0.3 + hash2(x, y, 79) * 0.6 });
     else if (v === T.DIRT && h < 0.02) D.decals.push({ kind: h < 0.012 ? 'stones' : 'ruts', x: x + 0.5, y: y + 0.6 });
+  }
+}
+// a timber jetty (Iylia, 2026-12-03): planks on posts running out over the water from the quay; len in tiles, dir 1 = east
+const CD_JETTY = new Map();
+function cdJetty(len) {
+  if (CD_JETTY.has(len)) return CD_JETTY.get(len);
+  const c = document.createElement('canvas'); c.width = len * TILE; c.height = 30; const x = c.getContext('2d');
+  const R = (a, b, w, h, col) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
+  for (let k = 4; k < c.width; k += 26) { R(k, 14, 4, 14, '#3f2713'); R(k - 2, 26, 8, 2, 'rgba(255,255,255,.35)'); }   // posts, ripples where they meet the water
+  R(0, 2, c.width, 16, '#1c140e'); R(0, 2, c.width, 14, '#a97d45');
+  for (let k = 0; k < c.width; k += 6) R(k, 2, 2, 14, '#8f6232');                                                     // plank joints
+  R(0, 2, c.width, 2, '#c99b5d'); R(0, 14, c.width, 2, '#5a3a1e');
+  R(c.width - 6, -1 + 2, 4, 6, '#3f2713'); R(8, 0 + 2, 4, 6, '#3f2713');                                               // bollards
+  CD_JETTY.set(len, c); return c;
+}
+// streets inside a walled town are repainted with straight, even edges (Iylia, 2026-12-06: "dirt road looks random")
+function cdRoads(g) {
+  if (typeof terrainC === 'undefined' || !terrainC || CDRESS.tc === terrainC) return; CDRESS.tc = terrainC;
+  const wb = CDRESS.wb; if (!wb) return;
+  const x = terrainC.getContext('2d'), t = g.terrain, isD = (i, j) => t[j * W + i] === T.DIRT;
+  const F = ['#8d6e4b', '#977755', '#8d6e4b', '#846643'];
+  for (let j = wb[1] + 1; j < wb[3]; j++) for (let i = wb[0] + 1; i < wb[2]; i++) {
+    if (!isD(i, j)) continue; const px = i * TILE, py = j * TILE;
+    for (let by = 0; by < 8; by++) for (let bx = 0; bx < 8; bx++) { x.fillStyle = F[Math.floor(hash2(i * 8 + bx, j * 8 + by, 7) * 4)]; x.fillRect(px + bx * 4, py + by * 4, 4, 4); }
+    for (let k = 0; k < 3; k++) { x.fillStyle = '#7a5c3c'; x.fillRect(px + 2 + Math.floor(hash2(i, j, 40 + k) * 26), py + 2 + Math.floor(hash2(i, j, 50 + k) * 26), 2, 2); }
+    // a dark kerb line and a light grass lip wherever the road meets grass
+    const kerb = (dx, dy, rx, ry, rw, rh) => { if (isD(i + dx, j + dy)) return; x.fillStyle = '#6e5236'; x.fillRect(px + rx, py + ry, rw, rh); };
+    kerb(0, -1, 0, 0, 32, 2); kerb(0, 1, 0, 30, 32, 2); kerb(-1, 0, 0, 0, 2, 32); kerb(1, 0, 30, 0, 2, 32);
   }
 }
 function cdFrames(kind) { const e = PROPSET.PROPS.find(p => p[0] === kind); return e ? e[6] : 1; }
@@ -15016,7 +15071,8 @@ function cdUpdate(g, dt) {
 }
 function campaignDress(x0, x1, y0, y1) {
   const g = typeof G !== 'undefined' ? G : null; if (!g || !g.terrain || typeof PROPSET === 'undefined') return;
-  if (CDRESS.g !== g) cdBuild(g);
+  if (CDRESS.g !== g) { cdBuild(g); CDRESS.tc = null; }
+  cdRoads(g);
   const dt = Math.min(0.1, Math.max(0, nowS - (CDRESS.lastT || nowS))); CDRESS.lastT = nowS;
   if (!paused && !ended) cdUpdate(g, dt);
   const inView = (x, y, m) => x >= x0 - m && x <= x1 + m && y >= y0 - m && y <= y1 + m + 1;
@@ -15024,6 +15080,7 @@ function campaignDress(x0, x1, y0, y1) {
   for (const d of CDRESS.decals) if (inView(d.x, d.y, 1) && seen(d.x, d.y)) cdDraw(PROPSET.propSprite(d.kind, 0), d.x, d.y);
   for (const p of CDRESS.props) {
     if (!inView(p.x, p.y, 2) || !seen(p.x, p.y) || (p.b && p.b.hp <= 0)) continue;
+    if (p.kind === 'jetty') { const j = cdJetty(p.f || 3); ctx.drawImage(j, Math.round(p.x * TILE), Math.round(p.y * TILE - 12)); continue; }
     const n = cdFrames(p.kind), f = n > 1 ? (Math.floor(nowS * 5) + p.f) % n : 0;
     cdDraw(PROPSET.propSprite(p.kind, f), p.x, p.y);
   }
@@ -15039,7 +15096,7 @@ function campaignDress(x0, x1, y0, y1) {
 /* ===== singapura/sg-uniques.js ===== */
 /* Singapura's unique building and unit (Iylia chose "build both", 2026-11-01), shared by Melaka m1 and Majapahit's
    Treasurer's Gate. Added by sg_patch.py after the page's own scripts.
-   - Bukit Larangan: the palace stands on its own terraced earth hill, with a keramat shrine and the Singapore Stone.
+   - Bukit Larangan: the palace stands on a low grass hill (kept simple, 2026-12-03).
      On the hill it sees further (+4 sight) and the old earth rampart makes it tougher (+25% hp).
    - Orang Laut: every Perahu Orang Laut carries a crew of 3. Beached beside a shore, it lands them as fast light
      spearmen who throw lembing; "Crew back" walks them to the boat and takes them aboard again. */
@@ -15116,33 +15173,107 @@ function sgCrewAction(a) {
 const SG_HILL = new Map();
 function sgHillPalace(pal) {
   if (SG_HILL.has(pal)) return SG_HILL.get(pal);
-  const U = 2, TW = 100, mound = 54;                                   // 2-pixel blocks, like the unit art
+  // kept simple (Iylia, 2026-12-03): one low grass hill with a laterite path up the middle, the palace on top, nothing else
+  const U = 2, TW = 96, mound = 26;                                    // 2-pixel blocks, like the unit art
   const c = document.createElement('canvas'); c.width = Math.max(pal.width, TW * U + 8); c.height = pal.height + mound;
-  const x = c.getContext('2d'), ox = (c.width - TW * U) / 2, oy = c.height - 36 * U;
+  const x = c.getContext('2d'), ox = (c.width - TW * U) / 2, oy = c.height - 18 * U;
   const R = (X, Y, w, h, col) => { x.fillStyle = col; x.fillRect(ox + X * U, oy + Y * U, w * U, h * U); };
-  const LAT = '#a0583a', LAT_D = '#7a3e28', LAT_L = '#c07850', GR = '#5e8f3a', GR_D = '#46702c', ST = '#b8b0a0', ST_D = '#857d6e', OUT = '#2a1e16';
-  // three earth terraces; the lowest is the old rampart
-  for (const [tx, ty, tw, th] of [[2, 22, 96, 13], [10, 12, 80, 11], [18, 3, 64, 10]]) {
-    R(tx - 1, ty - 1, tw + 2, th + 2, OUT); R(tx, ty, tw, th, LAT); R(tx, ty, tw, 3, GR); R(tx, ty + 3, tw, 1, GR_D);
-    for (let k = 0; k < tw - 3; k += 7) R(tx + k + 2, ty + 6 + (k % 3), 2, 1, LAT_L);
-    R(tx, ty + th - 2, tw, 2, LAT_D);
-  }
-  for (let s = 0; s < 11; s++) R(44 - (s >> 2), 33 - s * 3, 12 + (s >> 1), 2, s % 2 ? ST : ST_D);   // stone stairs up the middle
-  // the palace on the top terrace
-  x.drawImage(pal, Math.round((c.width - pal.width) / 2), oy + 9 * U - pal.height + 4);
-  // the keramat shrine and the Singapore Stone on the rampart terrace
-  if (typeof PROPSET !== 'undefined') {
-    const sh = PROPSET.propSprite('shrine', 0), st = PROPSET.propSprite('boulder', 0);
-    x.drawImage(sh, ox + 6 * U, oy + 26 * U - sh.height); x.drawImage(st, ox + 80 * U, oy + 26 * U - st.height);
-  }
+  const GR = '#5e8f3a', GR_L = '#6fa246', GR_D = '#46702c', LAT = '#a0583a', LAT_D = '#7a3e28';
+  // a rounded mound: each row a little wider, light on top, darker toward the foot
+  for (let r = 0; r < 16; r++) { const w = Math.round(56 + 40 * Math.sin(Math.min(1, (r + 2) / 16) * Math.PI / 2)), X = Math.round((TW - w) / 2);
+    R(X, r, w, 1, r < 3 ? GR_L : r < 12 ? GR : GR_D); }
+  R(16, 16, 64, 1, GR_D);
+  // the path up the middle
+  for (let r = 4; r < 17; r++) { const w = 6 + (r >> 2); R(48 - (w >> 1), r, w, 1, r % 3 ? LAT : LAT_D); }
+  // the palace on the hilltop
+  x.drawImage(pal, Math.round((c.width - pal.width) / 2), oy + 6 * U - pal.height);
   SG_HILL.set(pal, c);
   return c;
 }
 const _sgBuildingSprite = buildingSprite;
 buildingSprite = function (kind, team, level) {
   const s = _sgBuildingSprite(kind, team, level);
-  return kind === 'palace' && typeof G !== 'undefined' && G && G.map !== 'bertam' ? sgHillPalace(s) : s;
+  return kind === 'palace' && typeof G !== 'undefined' && G && G.map !== 'bertam' ? sgGrandPalace(s) : s;
 };
+/* Grand Bukit Larangan options (art thread, 2026-12-03). sgPalaceOpt(pal, opt) builds on the game's own palace sprite
+   (pal = 128x156, 2-pixel blocks). opt 'A' tiered istana with wings, 'B' balairung compound with gate, 'C' hill citadel. */
+function sgPalaceOpt(pal, opt) {
+  const U = 2, K = { th: '#c9ae5e', thD: '#a98f48', thL: '#dcc27a', out: '#1c140e', wall: '#c99b5d', wallD: '#a97d45', wood: '#5a3a1e', woodD: '#3f2713',
+    teal: '#1f9e9a', gold: '#e8b830', goldD: '#b88a18', gr: '#5e8f3a', grL: '#6fa246', grD: '#46702c', lat: '#a0583a', latD: '#7a3e28', latL: '#c07850', st: '#b8b0a0', stD: '#857d6e', yel: '#f2c230' };
+  const W2 = 150, H2 = 118;                                   // canvas in blocks
+  const c = document.createElement('canvas'); c.width = W2 * U; c.height = H2 * U; const x = c.getContext('2d');
+  const R = (X, Y, w, h, col) => { x.fillStyle = col; x.fillRect(Math.round(X) * U, Math.round(Y) * U, Math.round(w) * U, Math.round(h) * U); };
+  const mid = W2 / 2;
+  // a Malay thatched roof: steep, banded, outlined, teal ridge trim and gold finials
+  const roof = (cx, base, hw, h, tw) => {
+    for (let r = 0; r < h; r++) { const w = Math.max(2, Math.round(tw + (hw - tw) * r / (h - 1))); R(cx - w - 1, base - h + r, 2 * w + 2, 1, K.out); R(cx - w, base - h + r, 2 * w, 1, r % 4 === 3 ? K.thD : r < 2 ? K.thL : K.th); }
+    R(cx - hw - 2, base, 2 * hw + 4, 1, K.out); R(cx - hw - 1, base - 1, 2 * hw + 2, 1, K.teal);
+    R(cx - tw - 1, base - h - 3, 2, 3, K.gold); R(cx + tw - 1, base - h - 3, 2, 3, K.gold);
+  };
+  const body = (cx, top, hw, h, win) => {
+    R(cx - hw - 1, top, 2 * hw + 2, h + 1, K.out); R(cx - hw, top, 2 * hw, h, K.wall);
+    for (let k = -hw + 2; k < hw - 1; k += 4) R(cx + k, top, 1, h, K.wallD);
+    if (win) for (let k = -hw + 3; k < hw - 3; k += 7) { R(cx + k, top + 3, 4, 5, K.out); R(cx + k, top + 2, 4, 1, K.gold); }
+    R(cx - hw - 2, top + h, 2 * hw + 4, 2, K.wood);
+  };
+  const stilts = (cx, top, hw, h) => { for (let k = -hw; k <= hw - 2; k += 5) { R(cx + k, top, 2, h, K.woodD); R(cx + k, top, 1, h, K.out); } };
+  const balai = (cx, base, hw) => {                           // an open pavilion: roof on four posts over a raised floor
+    stilts(cx, base - 4, hw, 5); R(cx - hw - 1, base - 6, 2 * hw + 2, 2, K.wood);
+    for (const k of [-hw + 1, -2, hw - 3]) R(cx + k, base - 14, 2, 8, K.wood);
+    roof(cx, base - 14, hw + 3, 12, 2);
+  };
+  const panji = (px, base, h) => { R(px, base - h, 1, h, K.woodD); R(px + 1, base - h, 7, 4, K.yel); R(px + 1, base - h + 4, 5, 1, K.goldD); R(px, base - h - 2, 1, 2, K.gold); };
+  const payung = (px, base) => { R(px, base - 14, 1, 14, K.woodD); R(px - 5, base - 16, 11, 2, K.yel); R(px - 4, base - 17, 9, 1, K.yel); R(px - 5, base - 14, 11, 1, K.goldD); R(px, base - 19, 1, 2, K.gold); };
+  const hill = (base, hwTop, hwBot, h, face) => {
+    for (let r = 0; r < h; r++) { const w = Math.round(hwTop + (hwBot - hwTop) * Math.sin(Math.min(1, (r + 1) / h) * Math.PI / 2)); R(mid - w, base + r, 2 * w, 1, r < 2 ? K.grL : r < h - 3 ? K.gr : K.grD); }
+    if (face) for (let r = 0; r < face; r++) R(mid - hwTop - 2 - r, base + 3 + r, 2 * (hwTop + 2 + r), 1, r % 2 ? K.lat : K.latD);
+  };
+  const stairs = (base, n, w) => { for (let s = 0; s < n; s++) R(mid - w / 2 - (s >> 1), base + s, w + (s >> 1) * 2, 1, s % 2 ? K.st : K.stD); };
+  // an earth forecourt in the map's own dirt colours, speckled like the ground, fading out at the edges
+  const DIRT = ['#846643', '#8d6e4b', '#977755', '#7f6140'];
+  const court = (base, hwTop, hwBot, h) => {
+    for (let r = 0; r < h; r++) { const w = Math.round(hwTop + (hwBot - hwTop) * r / (h - 1));
+      for (let k = -w; k < w; k++) { const e = Math.min(k + w, w - 1 - k, h - 1 - r); const hh = (((k + 97) * 73856093) ^ ((r + 31) * 19349663)) >>> 0;
+        if (e < 2 && hh % 3) continue; R(mid + k, base + r, 1, 1, DIRT[hh % 4]); } }
+  };
+  const wstairs = (base, n, w) => { for (let s = 0; s < n; s++) { R(mid - w / 2, base + s, w, 1, s % 2 ? K.wood : '#8f6232'); } R(mid - w / 2 - 1, base, 1, n, K.woodD); R(mid + w / 2, base, 1, n, K.woodD); };
+  const palAt = (top) => x.drawImage(pal, Math.round(mid * U - pal.width / 2), Math.round(top * U));
+  const floor = 92;                                            // where the palace's stilts stand
+  if (opt === 'A') {
+    // tiered istana: wings either side, a raised upper roof, flags and the royal parasol at the stair
+    court(floor + 2, 54, 66, 14);
+    for (const s of [-1, 1]) { const wx = mid + s * 42; stilts(wx, floor - 8, 12, 9); body(wx, floor - 20, 13, 12, true); roof(wx, floor - 20, 17, 18, 3); }
+    palAt(floor + 4 - pal.height / U);
+    roof(mid, floor - 58, 15, 13, 2);                          // the upper tier above the main roof
+    wstairs(floor + 1, 9, 10);
+    payung(mid - 12, floor + 10); payung(mid + 12, floor + 10);
+    panji(mid - 62, floor + 6, 26); panji(mid + 56, floor + 6, 26);
+  } else if (opt === 'B') {
+    // balairung compound: a low laterite wall, a gapura gate, two balai pavilions before the palace
+    hill(floor + 2, 60, 72, 18, 0);
+    for (let k = -66; k <= 66; k++) if (Math.abs(k) > 7) { R(mid + k, floor + 10, 1, 4, k % 4 ? K.lat : K.latD); R(mid + k, floor + 9, 1, 1, K.latL); }
+    for (const s of [-1, 1]) { R(mid + s * 66 - 1, floor - 6, 2, 20, K.latD); }  // corner posts
+    palAt(floor - pal.height / U);
+    balai(mid - 40, floor + 8, 10); balai(mid + 40, floor + 8, 10);
+    // the gapura: two brick piers and a little roof over the gap
+    for (const s of [-1, 1]) { R(mid + s * 7 - 2, floor + 1, 4, 13, K.out); R(mid + s * 7 - 1, floor + 2, 2, 12, K.lat); }
+    roof(mid, floor + 2, 10, 7, 2);
+    panji(mid - 70, floor + 10, 24); panji(mid + 64, floor + 10, 24);
+  } else {
+    // hill citadel: the palace high on a two-step hill with a laterite rampart and a long stair, flags all round
+    hill(floor + 2, 40, 58, 10, 0); hill(floor + 12, 58, 74, 14, 5);
+    palAt(floor + 4 - pal.height / U);
+    for (const s of [-1, 1]) { balai(mid + s * 52, floor + 12, 8); }
+    stairs(floor + 2, 22, 8);
+    panji(mid - 46, floor + 2, 22); panji(mid + 40, floor + 2, 22);
+    payung(mid - 8, floor + 12); payung(mid + 8, floor + 12);
+  }
+  return c;
+}
+
+// Iylia picked option A (2026-12-03): the tiered istana with wings, cached per palace sprite
+const SG_GRAND = new Map();
+function sgGrandPalace(pal) { if (!SG_GRAND.has(pal)) SG_GRAND.set(pal, sgPalaceOpt(pal, 'A')); return SG_GRAND.get(pal); }
 </script>
 <script>
 window.MSAVE_CFG = { opts: (g) => g.map === 'bertam' ? { carry: { units: [], boats: 1 } } : {}, extra: () => ({ chapter, missionSave }),

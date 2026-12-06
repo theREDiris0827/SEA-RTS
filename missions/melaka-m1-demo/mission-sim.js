@@ -106,7 +106,10 @@ function sandAndCliffs(g, ridges) {
 const TM_HB = { inlet: [ix(44), ix(48), isy(11)], port: [ix(44), isy(11) - 1], tower: [ix(50), isy(12)] };
 const TM = { x0: ix(14), x1: ix(48), y0: isy(2), y1: isy(15), gate: [ix(31), isy(15)], postern: [ix(14), isy(8)], isle: { cx: mx(30), cy: sy(33), rx: mx(9.5), ry: my(4.8) }, village: [ix(33), isy(30)] };
 function tmCoastY(g, x) { return isy(18) + Math.round((fbm(x * 0.15 / MX, 1.5, g.seed + 2) - 0.5) * 3 * MY); }
-function tmStreet(x, y) { return (x >= TM.gate[0] - 1 && x <= TM.gate[0] && y >= isy(7)) || y === isy(8) || y === isy(8) + 1 || (y === isy(12) && x > TM.x0 && x < TM_HB.inlet[0]); }
+function tmStreet(x, y) { // the market square by the harbour (2026-12-06)
+  if (x >= Math.round(56 * W / 96) && x <= Math.round(68 * W / 96) && y >= Math.round(11 * H / 72) && y <= Math.round(14 * H / 72)) return true;
+  // the royal road runs on up to the palace steps (2026-12-03)
+  return (x >= TM.gate[0] - 1 && x <= TM.gate[0] && y >= isy(7)) || (x >= TM.gate[0] - 1 && x <= TM.gate[0] && y >= isy(5) - 1 && y < isy(7)) || y === isy(8) || y === isy(8) + 1 || (y === isy(12) && x > TM.x0 && x < TM_HB.inlet[0]); }
 function tmInCity(x, y) { return x > TM.x0 && x < TM.x1 && y > TM.y0 && y < TM.y1; }
 function tmOnIsle(x, y, s) { const I = TM.isle; return Math.hypot((x + 0.5 - I.cx) / I.rx, (y + 0.5 - I.cy) / I.ry) + (hash2(x, y, s + 7) - 0.5) * 0.12 < 1; }
 function tmOnIslet(x, y) { return Math.hypot((x + 0.5 - mx(51)) / MX, (y + 0.5 - sy(31)) / MY) < 2.3; }
@@ -123,7 +126,7 @@ function genTemasek(g) {
   // the harbour inlet east of the walls
 
   // inside the walls: trodden ground and grass; a dirt berm along the walls
-  for (let y = TM.y0 - 1; y <= TM.y1 + 1; y++) for (let x = TM.x0 - 1; x <= TM.x1 + 1; x++) if (g.inb(x, y)) terr[y * W + x] = (tmInCity(x, y) && !tmStreet(x, y) && hash2(x, y, s) < 0.85) ? T.GRASS : T.DIRT;
+  for (let y = TM.y0 - 1; y <= TM.y1 + 1; y++) for (let x = TM.x0 - 1; x <= TM.x1 + 1; x++) if (g.inb(x, y)) terr[y * W + x] = (tmInCity(x, y) && !tmStreet(x, y)) ? T.GRASS : T.DIRT;
   // the harbour inlet in the city's south-east corner, open to the sea
   { const [ix0, ix1, iy0] = TM_HB.inlet;
     for (let x = ix0; x <= ix1; x++) for (let y = iy0; y < H && terr[y * W + x] <= T.SAND; y++) terr[y * W + x] = (y > iy0 && x > ix0 && x < ix1) ? T.DEEP : T.SHALLOW; }
@@ -159,15 +162,23 @@ function popTemasek(g) {
   /* --- the city --- */
   // laid out in rows along the streets: the palace at the head of the royal road, houses facing the cross street
   const B = (kind, x, y) => g.addBuilding(kind, 0, ix(x), isy(y), true);
-  B('palace', 29, 3);
-  M.treasury = B('bendahari', 16, 5).id;      // the treasurer lives by the postern
-  B('barracks', 34, 4);
-  for (const [x, y] of [[38, 4], [41, 4]]) B('granary', x, y);
-  for (const x of [19, 22, 25]) { B('house', x, 3); B('house', x, 6); }
-  B('house', 16, 2 + 1);
-  for (const x of [16, 19, 22, 25, 34, 37, 40]) B('house', x, 10);
-  for (const x of [44]) B('house', x, 4);
-  for (const [x, y] of [[17, 13], [26, 13], [35, 13], [41, 13]]) B('tower', x, y);
+  // planned in quarters (Iylia, 2026-12-04): royal quarter in the north, homes west, merchants and warehouses east by the
+  // harbour, the market street between, and a soldiers' and rice quarter along the south wall. Tile coordinates on the 96x72 map.
+  const R = (kind, x, y) => g.addBuilding(kind, 0, Math.round(x * W / 96), Math.round(y * H / 72), true);
+  R('palace', 44, 6);
+  M.treasury = R('bendahari', 24, 9).id;      // the treasurer lives by the postern
+  R('granary', 40, 9); R('granary', 50, 9);   // the royal rice stores either side of the palace
+  for (const x of [24, 28, 32, 36]) R('house', x, 5);
+  for (const x of [28, 32, 36]) R('house', x, 9);
+  for (const x of [28, 32, 36]) R('house', x, 12);
+  for (const x of [58, 62, 66, 70]) { R('house', x, 5); R('house', x, 9); }       // merchants' houses
+  for (const x of [24, 28, 32, 36, 40]) R('house', x, 18);
+  for (const x of [51, 55, 59]) R('store', x, 18);                                  // warehouses on the harbour lane
+  // the south wall faces the siege (Iylia, 2026-12-06): no fields here, a soldiers' quarter and a close row of watchtowers
+  R('barracks', 41, 24);
+  // fewer towers, set right against the walls (Iylia, 2026-12-06): four on the south wall, one by the west gate, one on the east wall
+  for (const x of [25, 35, 53, 62]) R('tower', x, 26);
+  R('tower', 22, 11); R('tower', 70, 12);
   const ht = g.addBuilding('tower', 0, TM_HB.tower[0], TM_HB.tower[1], true); ht.outer = true;
   g.addBuilding('port', 0, TM_HB.port[0], TM_HB.port[1], true);
   /* --- the kampung outside the walls: timber houses, a rice store by each group of fields --- */
@@ -199,9 +210,10 @@ function popTemasek(g) {
     }
   };
   const inWalls = (x, y) => tmInCity(x, y);
-  place('berry', mx(33), sy(7), 1.2, 3, inWalls);   // the palace garden
-  place('berry', mx(27), sy(7), 1.2, 3, inWalls);
-  place('gold', mx(37), sy(7), 1.3, 3, inWalls);    // the treasury's store
+  // kept in neat rows (Iylia, 2026-12-03): the palace garden west of the palace, the treasury's gold beside the Bendahari
+  const row = (kind, x0, y0, n) => { x0 = Math.round(x0); y0 = Math.round(y0); for (let i = 0, k = 0; k < n && i < n + 6; i++) { const x = x0 + i, y = y0; if (g.freeTile(x, y) && inWalls(x, y)) { g.addNode(kind, x, y); k++; } } };
+  row('berry', 53, 6, 3); row('berry', 53, 7, 3);                                  // the palace garden
+  row('gold', 24, 12, 3);                                                           // the treasury's gold, below the Bendahari
   for (let i = 0, n = 0; i < 1400 && n < 20; i++) {
     const x = ix(6) + Math.floor(rng() * mx(52)), y = isy(21) + Math.floor(rng() * (sy(45) - sy(21)));
     if (g.isWater(x, y) && !g.block[y * W + x]) { g.addNode('fish', x, y); n++; }
