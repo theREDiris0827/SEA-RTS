@@ -39,7 +39,7 @@ Object.assign(UD, {
 });
 Object.assign(BD, {
   bendahari: { name: 'Treasurer\'s house', size: 2, hp: 600, cost: null, time: 0, sight: 4 },
-  wall: { name: 'Palisade Wall', size: 1, hp: 450, cost: { wood: 15 }, time: 6, sight: 3, arm: { ma: 5, pa: 10 } },
+  wall: { name: 'Palisade Wall', size: 1, hp: 450, cost: { wood: 15 }, time: 6, sight: 3, line: true, arm: { ma: 5, pa: 10 } },
   gate: { name: 'Gate', size: 1, hp: 900, cost: null, time: 0, sight: 4, arm: { ma: 5, pa: 10 } }
 });
 Object.assign(CIV_NAMES, {

@@ -48,7 +48,7 @@ Object.assign(CIV_NAMES, {
 Object.assign(BD, {
   dinh: { name: 'Đình (Village hall)', size: 3, hp: 1000, pop: 25, garrison: 10, drop: ['food', 'wood', 'gold'], cost: { wood: 200, gold: 50 }, time: 35, sight: 7 },
   nhathuoc: { name: 'Nhà Thuốc (Physician\'s house)', size: 2, hp: 450, cost: { wood: 100, gold: 40 }, time: 22, train: ['thaythuoc'], sight: 5 },
-  wall: { name: 'Lũy (Earth rampart)', size: 1, hp: 500, cost: { wood: 12 }, time: 5, sight: 3, arm: { ma: 5, pa: 10 } },
+  wall: { name: 'Lũy (Earth rampart)', size: 1, hp: 500, cost: { wood: 12 }, time: 5, sight: 3, line: true, arm: { ma: 5, pa: 10 } },
   gate: { name: 'Cổng (Gate)', size: 1, hp: 900, cost: { wood: 40 }, time: 10, sight: 4, arm: { ma: 5, pa: 10 } }
 });
 // Age of Commerce: the Citadel fires handguns, towers are brick, and the Citadel casts the cannon

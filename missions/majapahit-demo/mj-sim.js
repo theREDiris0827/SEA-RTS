@@ -89,7 +89,7 @@ Object.assign(CIV_NAMES, {
 
 /* ---------- buildings ---------- */
 Object.assign(BD, {
-  wall: { name: 'Palisade', size: 1, hp: 300, cost: { wood: 10 }, time: 5, sight: 3, arm: { ma: 3, pa: 8 } },
+  wall: { name: 'Palisade', size: 1, hp: 300, cost: { wood: 10 }, time: 5, sight: 3, line: true, arm: { ma: 3, pa: 8 } },
   gate: { name: 'Gate', size: 1, hp: 2000, cost: null, time: 0, sight: 4, arm: { ma: 3, pa: 10 } },
   cwall: { name: 'Earth wall', size: 1, hp: 1400, cost: null, time: 0, sight: 3, arm: { ma: 6, pa: 12 } },
   bendahari: { name: 'Treasurer\'s house', size: 2, hp: 600, cost: null, time: 0, sight: 4, keep: true }

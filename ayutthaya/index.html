@@ -7443,7 +7443,7 @@ function fitMenuText() {
 }
 addEventListener('resize', fitMenuText);
 document.addEventListener('change', (e) => { if (e.target && e.target.id === 'm-csel') { encyCiv = e.target.value; renderEncy(); } });
-const BUILD = '0.9.70 \u00b7 3 Dec 2026';
+const BUILD = '0.9.72 \u00b7 7 Dec 2026';
 /* deleting the saved game takes two taps: the first turns the button red and asks */
 let delT = 0;
 // two-tap Delete on the home screen
@@ -10321,7 +10321,7 @@ Object.assign(BD, {
   rong: { name: 'Rong (Storehouse)', size: 2, hp: 380, drop: ['wood', 'gold'], cost: { wood: 100 }, time: 18, sight: 4 },
   wat: { name: 'Wat (Temple)', size: 3, hp: 700, cost: { wood: 120, gold: 40 }, time: 28, train: ['mo'], aura: { rng: 3, amt: 1, max: 8 }, sight: 5 },
   phaniat: { name: 'Phaniat (Elephant kraal)', size: 3, hp: 900, cost: { wood: 180, gold: 60 }, time: 35, train: ['chang'], needs: 'barracks', sight: 6 },
-  wall: { name: 'Khai (Palisade)', size: 1, hp: 260, cost: { wood: 8 }, time: 4, sight: 3, arm: { ma: 3, pa: 8 } },
+  wall: { name: 'Khai (Palisade)', size: 1, hp: 260, cost: { wood: 8 }, time: 4, sight: 3, line: true, arm: { ma: 3, pa: 8 } },
   gate: { name: 'Pratu Khai (Palisade gate)', size: 1, hp: 500, cost: { wood: 30 }, time: 8, sight: 4, arm: { ma: 3, pa: 8 } },
   // Khmer
   kwall: { name: 'Laterite wall', size: 1, hp: 4000, cost: null, time: 0, sight: 3, arm: { ma: 14, pa: 30 }, stone: true, noburn: true },
